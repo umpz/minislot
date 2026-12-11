@@ -583,9 +583,9 @@
             </div>
 
             <div class="mult-column" id="multiplierColumn">
-                <div class="mult-cell">1x</div>
-                <div class="mult-cell">1x</div>
-                <div class="mult-cell">1x</div>
+                <div class="mult-cell">500x</div>
+                <div class="mult-cell">500x</div>
+                <div class="mult-cell">500x</div>
             </div>
         </div>
 
@@ -709,7 +709,7 @@
             startBgCountdown();
 
             try {
-                socket = new WebSocket('wss://yoyo-appease-quickstep.ngrok-free.dev');
+                socket = new WebSocket('ws://127.0.0.1:7799');
 
                 socket.onopen = () => {
                     currentUsername = username;
@@ -778,7 +778,7 @@
         });
 
         const slotSymbols = {
-            '1': '🏳',
+            '1': '💴',
             '2': '💸',
             '3': '💍',
             '4': '💰',
@@ -919,7 +919,7 @@
                     const randomMultKey = multKeys[Math.floor(Math.random() * multKeys.length)];
                     m.textContent = `${multiplierMap[randomMultKey]}x`;
                 });
-            }, 80);
+            }, 100);
 
             if (spinTimeout) clearTimeout(spinTimeout);
             spinTimeout = setTimeout(() => {
@@ -997,14 +997,14 @@
                                 scoreEl.textContent = score;
                             }
                             messageEl.className = 'message win';
-                            messageEl.innerHTML = `🎉 ${winningLines} လိုင်းတူပြီး ${winAmount} အနိုင်ရရှိပါသည်!`;
+                            messageEl.innerHTML = `🎉 ${winningLines} လိုင်းတူပြီး ${winAmount} ပေါက်ပါသည်!`;
 
                             isSpinning = false;
                             spinBtn.disabled = false;
                             minusBtn.disabled = false;
                             plusBtn.disabled = false;
                             betInput.disabled = false;
-                        }, 300);
+                        }, 800);
                     } else {
                         multCells.forEach(m => m.classList.remove('spinning'));
                         for (let j = 0; j < multCells.length; j++) {
