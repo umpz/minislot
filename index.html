@@ -754,23 +754,24 @@
       initFallingGoldBackground();
     }
 
-    async function downloadAndCacheUrl(cache, url) {
+    async function downloadAndCacheUrl(cache, url, { forceRefresh = false } = {}) {
       try {
         if (cache) {
-          const cached = await cache.match(url);
-          if (!cached) {
-            const res = await fetch(url, { cache: 'reload' });
-            if (res.ok) await cache.put(url, res.clone());
+          if (!forceRefresh) {
+            const cached = await cache.match(url);
+            if (cached) return;
           }
+          const res = await fetch(url, { cache: 'reload' });
+          if (res.ok) await cache.put(url, res.clone());
         } else {
-          await fetch(url, { cache: 'force-cache' });
+          await fetch(url, { cache: 'reload' });
         }
       } catch (_) {}
     }
 
-    async function preloadRoomAssets(mode, onProgress) {
+    async function preloadRoomAssets(mode, onProgress, { forceRefresh = false } = {}) {
       const safeMode = mode === 'a' ? 'a' : 'b';
-      if (roomAssetReadyPromise.has(safeMode)) return roomAssetReadyPromise.get(safeMode);
+      if (!forceRefresh && roomAssetReadyPromise.has(safeMode)) return roomAssetReadyPromise.get(safeMode);
 
       const task = (async () => {
         const imgDir = `${safeMode}/image`;
@@ -786,9 +787,13 @@
           ...audList.map((f) => `${audDir}/${f}`)
         ];
 
+        const cacheName = `${ROOM_ASSET_CACHE_PREFIX}${safeMode}`;
         let cache = null;
         if ('caches' in window) {
-          try { cache = await caches.open(`${ROOM_ASSET_CACHE_PREFIX}${safeMode}`); } catch (_) {}
+          try {
+            if (forceRefresh) await caches.delete(cacheName);
+            cache = await caches.open(cacheName);
+          } catch (_) {}
         }
 
         let done = 0;
@@ -796,10 +801,10 @@
 
         await Promise.all(
           urls.map(async (url) => {
-            await downloadAndCacheUrl(cache, url);
+            await downloadAndCacheUrl(cache, url, { forceRefresh });
             if (url.match(/\.(png|jpe?g|webp|gif)$/i)) {
               const probe = new Image();
-              probe.src = url;
+              probe.src = forceRefresh ? `${url}?t=${Date.now()}` : url;
             } else if (url.match(/\.(mp3|wav|ogg|m4a)$/i)) {
               const fileName = url.split('/').pop();
               if (fileName && safeMode === getCurrentRoomMode()) getOrCreateAudio(fileName);
@@ -1502,7 +1507,7 @@
       setProgressUI(5);
       showOverlay(loaderOverlay, 'flex');
 
-      await preloadRoomAssets(mode, (pct) => { setProgressUI(Math.max(10, pct)); });
+      await preloadRoomAssets(mode, (pct) => { setProgressUI(Math.max(10, pct)); }, { forceRefresh: true });
 
       setProgressUI(100);
       await new Promise((resolve) => setTimeout(resolve, 120));
@@ -2318,4 +2323,4 @@
     }
   </script>
 </body>
-</html>
+  </html>
