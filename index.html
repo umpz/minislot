@@ -702,6 +702,7 @@
     let score = 0;
     let previousScore = 0;
     let isSpinning = false;
+    let pendingWinBoxLock = false;
     let isFreeSpinMode = false;
     let pendingFreeSpinCount = 0;
     let freeSpinsLeft = 0;
@@ -852,10 +853,16 @@
       return Boolean(isFreeSpinMode || freeSpinsLeft > 0);
     }
 
+    function isBoxPendingForAmount(winAmount, { isFreeRound = false, freeSpinAward = 0 } = {}) {
+      if (!isFreeRound && freeSpinAward > 0) return true;
+      const threshold = getCurrentRoomMode() === 'a' ? activeBetAmount * 10 : activeBetAmount * 5;
+      return winAmount >= threshold;
+    }
+
     function isSpinBlockedByBox() {
       const isFreeSpinBoxOpen = freeSpinOverlay && freeSpinOverlay.style.display && freeSpinOverlay.style.display !== 'none';
       const isWinBoxOpen = winOverlay && winOverlay.style.display && winOverlay.style.display !== 'none';
-      return Boolean(isFreeSpinBoxOpen || isWinBoxOpen);
+      return Boolean(isFreeSpinBoxOpen || isWinBoxOpen || pendingWinBoxLock || boxDelayTimer);
     }
 
     function syncSpinLockWithModalBoxes() {
@@ -898,6 +905,8 @@
     }
 
     function scheduleBoxAfterSpinStops(showFn) {
+      pendingWinBoxLock = true;
+      syncSpinLockWithModalBoxes();
       clearBoxDelayTimer();
       boxDelayTimer = setTimeout(() => {
         boxDelayTimer = null;
@@ -1259,7 +1268,7 @@
         li.appendChild(img);
         li.appendChild(span);
         li.addEventListener('click', () => {
-          if (isSpinning || isLoadingRoom || autoSpinRemaining > 0 || freeSpinsLeft > 0) return;
+          if (isSpinning || isLoadingRoom || autoSpinRemaining > 0 || freeSpinsLeft > 0 || pendingWinBoxLock) return;
           const roomTitle = li.dataset.label;
           if (!isLoggedIn) {
             pendingRoom = { label: roomTitle };
@@ -1452,6 +1461,7 @@
 
     winOkBtn.addEventListener('click', () => {
       fadeOutAndHideWinGold();
+      pendingWinBoxLock = false;
       hideOverlay(winOverlay);
       if (pendingEndFreeSpinTotalWin !== null) {
         const totalAfterBigWin = pendingEndFreeSpinTotalWin;
@@ -1486,6 +1496,7 @@
       freeSpinTotalWin = 0;
       pendingEndFreeSpinTotalWin = null;
       isFreeSpinMode = true;
+      pendingWinBoxLock = true;
       minusBtn.disabled = true; plusBtn.disabled = true; betInput.disabled = true;
       freeSpinDesc.textContent = `${count} free spin`;
       showOverlay(freeSpinOverlay, 'flex');
@@ -1537,7 +1548,7 @@
     }
 
     backLobbyBtn.addEventListener('click', () => {
-      if (isSpinning || isLoadingRoom) return;
+      if (isSpinning || isLoadingRoom || pendingWinBoxLock) return;
       stopAutoSpin();
       clearFreeSpinState();
       stopRoomSound();
@@ -1575,6 +1586,7 @@
       clearReelStopTimers();
       setAllReelsSpinning(false);
       isSpinning = false;
+      pendingWinBoxLock = false;
       minusBtn.disabled = false; plusBtn.disabled = false; betInput.disabled = false;
       if (spinInterval) { clearInterval(spinInterval); spinInterval = null; }
       if (multSpinInterval) { clearInterval(multSpinInterval); multSpinInterval = null; }
@@ -1815,7 +1827,7 @@
 
     function clearFreeSpinState() {
       pendingFreeSpinCount = 0; freeSpinsLeft = 0; freeSpinTotalWin = 0;
-      pendingEndFreeSpinTotalWin = null; isFreeSpinMode = false;
+      pendingEndFreeSpinTotalWin = null; isFreeSpinMode = false; pendingWinBoxLock = false;
       if (freeSpinNextTimer) { clearTimeout(freeSpinNextTimer); freeSpinNextTimer = null; }
       clearBoxDelayTimer();
       hideOverlay(freeSpinOverlay);
@@ -1835,6 +1847,7 @@
 
     freeSpinOkBtn.addEventListener('click', () => {
       fadeOutAndHideWinGold();
+      pendingWinBoxLock = false;
       if (!pendingFreeSpinCount) { hideOverlay(freeSpinOverlay); return; }
       if (!socket || socket.readyState !== WebSocket.OPEN) {
         hideOverlay(freeSpinOverlay);
@@ -2021,6 +2034,7 @@
     }
 
     function scheduleNextFreeSpinIfNeeded() {
+      if (pendingWinBoxLock || isSpinBlockedByBox()) return;
       if (freeSpinsLeft <= 0) {
         isFreeSpinMode = false; updateSpinButtonUI();
         minusBtn.disabled = false; plusBtn.disabled = false; betInput.disabled = false;
@@ -2037,6 +2051,7 @@
     }
 
     function scheduleNextAutoSpinIfNeeded() {
+      if (pendingWinBoxLock || isSpinBlockedByBox()) return;
       if (freeSpinsLeft > 0 && getCurrentRoomMode() === 'b') {
         scheduleNextFreeSpinIfNeeded();
         return;
@@ -2175,13 +2190,19 @@
               updateScoreDisplay(baseAfterBet + expectedPayout);
             }
 
+            const willShowBox = isBoxPendingForAmount(winAmount, { isFreeRound: false, freeSpinAward: 0 });
+            if (willShowBox) {
+              pendingWinBoxLock = true;
+              stopAutoSpin();
+            }
+
             messageEl.className = 'message win';
             messageEl.innerHTML = `🎉 ${winningLines} လိုင်းတူပြီး ${winAmount} ပေါက်ပါသည်!`;
 
             isSpinning = false;
             updateSpinButtonUI();
 
-            if (winAmount >= activeBetAmount * 10) triggerBigWinPopup(winAmount, { titleText: 'ဂုဏ်ယူပါတယ်' });
+            if (willShowBox) triggerBigWinPopup(winAmount, { titleText: 'ဂုဏ်ယူပါတယ်' });
             else scheduleNextAutoSpinIfNeeded();
           }, multStopDelay);
         } else {
@@ -2247,6 +2268,15 @@
 
         if (winningLines > 0) {
           applyShowcaseStyleWinAnim(winningIndices);
+          const willShowBox = isBoxPendingForAmount(winAmount, {
+            isFreeRound: wasFreeSpinRound,
+            freeSpinAward: wasFreeSpinRound ? 0 : freeSpinAward
+          });
+          if (willShowBox) {
+            pendingWinBoxLock = true;
+            stopAutoSpin();
+          }
+
           messageEl.className = 'message win';
           messageEl.innerHTML = wasFreeSpinRound
             ? `🎁 Free Spin (${freeSpinsLeft} ကျန်) — +${winAmount} (Total: ${freeSpinTotalWin})`
@@ -2323,4 +2353,4 @@
     }
   </script>
 </body>
-  </html>
+</html>
