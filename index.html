@@ -14,6 +14,12 @@
       overflow: hidden; position: relative;
     }
 
+    .page-bg-layer {
+      position: fixed; inset: 0; width: 100%; height: 100%;
+      background-size: cover; background-position: center; background-repeat: no-repeat;
+      pointer-events: none; z-index: -1;
+    }
+
     .gold-bg-layer { position: fixed; inset: 0; width: 100%; height: 100%; overflow: hidden; pointer-events: none; z-index: 0; }
     .falling-gold {
       position: absolute; top: -12%; object-fit: contain; pointer-events: none;
@@ -43,7 +49,7 @@
       100% { transform: translate3d(-10px, 114vh, 0) rotate(360deg); }
     }
 
-    body > :not(.gold-bg-layer):not(.win-gold-layer):not(.loader-overlay):not(.login-overlay):not(.win-overlay):not(.free-spin-overlay):not(.rule-overlay):not(.alert-overlay):not(.auto-spin-overlay) {
+    body > :not(.page-bg-layer):not(.gold-bg-layer):not(.win-gold-layer):not(.loader-overlay):not(.login-overlay):not(.win-overlay):not(.free-spin-overlay):not(.rule-overlay):not(.alert-overlay):not(.auto-spin-overlay) {
       position: relative; z-index: 1;
     }
 
@@ -51,16 +57,14 @@
 
     .game-top-section { width: 100%; display: flex; flex-direction: column; flex-shrink: 0; }
     .top-nav {
-      background-color: rgba(21, 21, 21, 0.92); border: 1px solid #333333;
-      border-radius: 10px; padding: 7px 9px; margin-bottom: 7px;
+      background-color: transparent; border: none;
+      background-size: 100% 100%; background-position: center; background-repeat: no-repeat;
+      border-radius: 10px; padding: 12% 9px 7px 9px; margin-bottom: 7px;
       display: flex; flex-direction: column; gap: 6px; flex-shrink: 0;
     }
-    .brand-top-title {
-      width: 100%; text-align: center; font-size: clamp(1rem, 4.3vw, 1.18rem);
-      font-weight: bold; color: #FFCC00; letter-spacing: 1px; padding: 1px 4px;
-    }
     .user-banner {
-      width: 100%; background-color: #222222; border: 1px solid #333333;
+      width: 100%; background-color: transparent; border: none;
+      background-size: 100% 100%; background-position: center; background-repeat: no-repeat;
       padding: 5px 9px; border-radius: 6px; display: flex;
       justify-content: space-between; align-items: center;
       font-size: clamp(0.82rem, 3.6vw, 0.94rem); color: #FFCC00; min-height: 32px; gap: 7px;
@@ -71,26 +75,25 @@
       overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
     }
     .user-right-slot { display: flex; align-items: center; justify-content: flex-end; gap: 6px; flex-shrink: 0; }
-    .inline-login-btn {
-      background-color: #FFCC00; color: #000000; border: none;
-      padding: 4px 10px; font-size: clamp(0.75rem, 3.2vw, 0.84rem);
-      font-weight: bold; border-radius: 5px; cursor: pointer; transition: background-color 0.2s;
+    .img-action-btn {
+      background: transparent; border: none; padding: 0; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center;
     }
-    .inline-login-btn:hover { background-color: #e6b800; }
-    .logout-mini-btn {
-      background-color: #333333; color: #dddddd; border: 1px solid #555555;
-      padding: 3px 8px; font-size: 0.75rem; font-weight: bold; border-radius: 4px; cursor: pointer;
-    }
-    .logout-mini-btn:hover { background-color: #444444; color: #ffffff; }
+    .img-action-btn img { height: 28px; width: auto; object-fit: contain; pointer-events: none; display: block; }
+    .img-action-btn:hover { filter: brightness(1.08); }
+
     .header-bar { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 7px; }
     .wallet-btn {
-      background-color: #1b5e20; color: #ffffff; border: 1px solid #2e7d32;
-      padding: 5px 10px; font-size: clamp(0.75rem, 3.2vw, 0.84rem);
+      background: transparent; background-color: transparent; color: #ffffff; border: none;
+      background-size: 100% 100%; background-position: center; background-repeat: no-repeat;
+      padding: 6px 12px; min-height: 32px;
+      font-size: clamp(0.75rem, 3.2vw, 0.84rem);
       font-weight: bold; border-radius: 6px; text-decoration: none;
       display: flex; align-items: center; justify-content: center; white-space: nowrap;
-      transition: background-color 0.2s;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85);
+      transition: filter 0.2s;
     }
-    .wallet-btn:hover { background-color: #2e7d32; }
+    .wallet-btn:hover { filter: brightness(1.08); background-color: transparent; }
     .score-display {
       display: flex; justify-content: flex-end; align-items: center; gap: 6px;
       font-size: clamp(0.95rem, 4vw, 1.15rem); font-weight: bold; color: #ffffff;
@@ -100,37 +103,32 @@
 
     .top-showcase-row {
       width: 100%; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 2px; margin-bottom: 7px; padding: 3px;
-      background-color: rgba(20, 20, 20, 0.92); border: 1px solid #2f2f2f;
+      gap: 10px; margin-bottom: 7px; padding: 10px 5px;
+      background: transparent; background-color: transparent; border: none;
       border-radius: 10px; flex-shrink: 0;
     }
     .showcase-cell, .showcase-mult-box {
       position: relative;
-      width: 100%; aspect-ratio: 1 / 1; background-color: #222222;
-      background-size: cover; background-position: center; background-repeat: no-repeat;
-      border: 1px solid #444444; border-radius: 7px;
+      width: 100%; aspect-ratio: 1 / 1;
+      padding: 1px;
+      background: transparent; background-color: transparent;
+      background-image: none !important;
+      border: 1px solid transparent; border-radius: 7px;
       display: flex; align-items: center; justify-content: center;
-      overflow: hidden; min-width: 0; min-height: 0;
+      overflow: visible; min-width: 0; min-height: 0;
     }
-    .showcase-cell img, .showcase-mult-box img { width: 100%; height: 100%; object-fit: contain; pointer-events: none; position: relative; z-index: 1; }
+    .showcase-cell img, .showcase-mult-box img { width: 100%; height: 100%; object-fit: contain; pointer-events: none; position: relative; z-index: 2; }
     .showcase-cell.win-glow, .showcase-mult-box.win-glow,
     .showcase-cell.winning, .showcase-mult-box.winning {
-      border-color: #FFCC00; box-shadow: 0 0 4px rgba(255, 204, 0, 0.55);
-      background-color: #332c08; z-index: 3;
+      border-color: rgba(255, 224, 90, 0.85);
+      background-color: rgba(95, 70, 5, 0.36);
+      z-index: 3;
+      animation: showcaseBouncePulse 1.3s ease-in-out infinite;
     }
-    .showcase-cell.winning, .showcase-mult-box.winning { animation: showcaseBounce 1.3s ease-in-out infinite; }
-    @keyframes showcaseBounce {
-      0%, 100% { transform: translateY(0) scale(1); }
-      50% { transform: translateY(-1px) scale(1.015); }
-    }
-    .show-anim-1 { animation: showcaseBounce 1.3s ease-in-out infinite; animation-delay: 0s; }
-    .show-anim-2 { animation: showcaseBounce 1.3s ease-in-out infinite; animation-delay: 0.14s; }
-    .show-anim-3 { animation: showcaseBounce 1.3s ease-in-out infinite; animation-delay: 0.28s; }
-    .show-anim-mult { animation: showcaseBounce 1.3s ease-in-out infinite; animation-delay: 0.42s; }
 
     .lobby-container { display: flex; flex-direction: column; align-items: center; flex: 1 1 auto; min-height: 0; overflow: hidden; }
     .lobby-title {
-      width: 100%; background-color: rgba(20, 20, 20, 0.92); border: 1px solid #2f2f2f;
+      width: 100%; background-color: transparent; border: 1px solid #2f2f2f;
       border-radius: 8px; padding: 7px 10px; color: #FFCC00;
       font-size: clamp(0.96rem, 4.1vw, 1.1rem); font-weight: bold; letter-spacing: 0.8px;
       margin-bottom: 7px; text-align: center; flex-shrink: 0;
@@ -142,25 +140,23 @@
       gap: 5px; padding-bottom: 6px; align-content: start;
       scrollbar-width: thin; scrollbar-color: #444444 transparent;
     }
-    .room-list::-webkit-scrollbar { width: 4px; }
-    .room-list::-webkit-scrollbar-thumb { background-color: #444444; border-radius: 999px; }
     .room-item {
-      background-color: rgba(24, 24, 24, 0.92); border: 1.5px solid #333333;
+      background-color: transparent; border: 1.5px solid #333333;
       border-radius: 10px; padding: 12px 10px; min-height: 112px; cursor: pointer;
       transition: all 0.2s; display: flex; flex-direction: column;
       align-items: center; justify-content: space-between; gap: 8px; text-align: center;
     }
-    .room-item:hover { border-color: #FFCC00; background-color: #222222; }
+    .room-item:hover { border-color: #FFCC00; background-color: transparent; }
     .room-item:active { transform: scale(0.98); }
     .room-thumb {
       width: clamp(68px, 20vw, 88px); height: clamp(68px, 20vw, 88px);
-      object-fit: contain; border-radius: 10px; background-color: #1c1c1c;
-      border: 1px solid #3a3a3a; padding: 5px; flex-shrink: 0;
+      object-fit: contain; border-radius: 10px; background-color: transparent;
+      border: none; padding: 5px; flex-shrink: 0;
     }
     .room-name { font-size: clamp(0.94rem, 3.9vw, 1.06rem); font-weight: bold; color: #FFCC00; letter-spacing: 0.6px; }
     .lobby-bottom-text {
       width: 100%; text-align: center; font-size: clamp(0.76rem, 3.2vw, 0.84rem);
-      color: #bbbbbb; background-color: rgba(15, 15, 15, 0.94); border: 1px solid #2a2a2a;
+      color: #bbbbbb; background-color: transparent; border: none;
       padding: 6px 8px; border-radius: 7px; margin-top: 6px; flex-shrink: 0;
     }
     .lobby-bottom-text a { color: #FFCC00; text-decoration: underline; font-weight: bold; }
@@ -216,7 +212,6 @@
       border-radius: 6px; transition: all 0.2s; display: flex; justify-content: center; align-items: center; gap: 6px;
     }
     .login-btn:hover, .win-ok-btn:hover, .free-spin-ok-btn:hover, .rule-ok-btn:hover { background-color: #e6b800; }
-    .login-btn:active, .win-ok-btn:active, .free-spin-ok-btn:active { transform: scale(0.98); }
     .login-btn:disabled { background-color: #555555; color: #aaaaaa; cursor: not-allowed; }
     .register-link { margin-top: 12px; font-size: 0.85rem; text-align: center; }
     .register-link a { color: #FFCC00; text-decoration: none; font-weight: bold; }
@@ -236,11 +231,13 @@
       display: flex; align-items: center; justify-content: space-between; gap: 8px;
       background-color: #202020; border: 1px solid #333333; border-radius: 8px; padding: 6px 10px;
     }
-    .rule-icons { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
+    .rule-icons { display: flex; align-items: center; gap: 4px; flex-shrink: 0; flex-wrap: wrap; }
+    .rule-icon-chip { display: inline-flex; flex-direction: column; align-items: center; gap: 2px; }
     .rule-mini-icon {
       width: 24px; height: 24px; object-fit: contain; background-color: #161616;
       border: 1px solid #3a3a3a; border-radius: 5px; padding: 2px;
     }
+    .rule-icon-count { font-size: 0.66rem; color: #cccccc; line-height: 1; }
     .rule-pct { color: #FFCC00; font-size: 0.82rem; font-weight: bold; text-align: right; line-height: 1.35; }
 
     .alert-box {
@@ -264,12 +261,8 @@
       border-radius: 8px; padding: 10px 0; font-size: 1rem; font-weight: bold; cursor: pointer; transition: all 0.15s;
     }
     .auto-count-btn:hover { background-color: #FFCC00; color: #000000; }
-    .auto-count-btn:active { transform: scale(0.96); }
 
-    .spinner {
-      width: 16px; height: 16px; border: 3px solid #000; border-top: 3px solid transparent;
-      border-radius: 50%; animation: spin 0.8s linear infinite; display: none;
-    }
+    .spinner { width: 16px; height: 16px; border: 3px solid #000; border-top: 3px solid transparent; border-radius: 50%; animation: spin 0.8s linear infinite; display: none; }
     @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
 
     .game-container { display: none; flex-direction: column; align-items: center; flex: 1 1 auto; min-height: 0; overflow: hidden; }
@@ -277,124 +270,122 @@
       width: 100%; flex: 1 1 auto; min-height: 0; overflow-y: auto;
       overscroll-behavior-y: contain; -webkit-overflow-scrolling: touch;
       display: flex; flex-direction: column; align-items: center; padding-bottom: 4px;
-      scrollbar-width: thin; scrollbar-color: #444444 transparent;
     }
-    .game-play-scroll-area::-webkit-scrollbar { width: 4px; }
-    .game-play-scroll-area::-webkit-scrollbar-thumb { background-color: #444444; border-radius: 999px; }
     .game-nav-bar { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 6px; flex-shrink: 0; }
-    .back-lobby-btn {
-      background-color: #222222; color: #cccccc; border: 1px solid #444444;
-      padding: 5px 10px; font-size: clamp(0.75rem, 3.2vw, 0.82rem);
-      border-radius: 6px; cursor: pointer; font-weight: bold;
+    .nav-img-btn {
+      background: transparent; border: none; padding: 0; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center;
     }
-    .back-lobby-btn:hover { background-color: #333333; color: #ffffff; }
-    .rule-btn {
-      background-color: #222222; color: #FFCC00; border: 1px solid #FFCC00;
-      padding: 5px 10px; font-size: clamp(0.75rem, 3.2vw, 0.82rem);
-      border-radius: 6px; cursor: pointer; font-weight: bold;
-    }
-    .rule-btn:hover { background-color: #332b00; }
-    .room-title {
-      width: 100%; background-color: rgba(20, 20, 20, 0.92); border: 1px solid #2f2f2f;
-      border-radius: 8px; padding: 5px 10px; color: #FFCC00;
-      font-size: clamp(0.98rem, 4.2vw, 1.15rem); font-weight: bold; letter-spacing: 1px;
-      margin-bottom: 7px; text-align: center; flex-shrink: 0;
+    .nav-img-btn img { height: 32px; width: auto; object-fit: contain; pointer-events: none; }
+
+    .game-board-frame {
+      width: 98%; display: flex; flex-direction: column; align-items: center;
+      padding: 12% 6% 6% 6%; margin: 0 auto 4px auto; flex-shrink: 0;
+      background: transparent; background-size: 100% 100%;
+      background-position: center; background-repeat: no-repeat;
+      border: none; border-radius: 0; overflow: visible;
     }
 
     .board-3x4 {
-      width: 96%; display: grid;
+      width: 100%; display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
       grid-template-rows: repeat(3, minmax(0, 1fr));
-      grid-auto-flow: column;
-      gap: 2px; aspect-ratio: 4 / 3; margin: 0 auto 4px auto; flex-shrink: 0;
+      grid-auto-flow: column; gap: 2px; aspect-ratio: 4 / 3; margin: 0; flex-shrink: 0;
+      background: transparent;
     }
     .board-a-3x4 {
-      width: 96%; display: none; grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 2px; aspect-ratio: 4 / 3; margin: 0 auto 4px auto; flex-shrink: 0;
+      width: 100%; display: none; grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 2px; aspect-ratio: 4 / 3; margin: 0; flex-shrink: 0;
+      background: transparent;
     }
 
     .slot-tile {
-      position: relative;
-      width: 100%; aspect-ratio: 1 / 1; background-color: #222222;
-      background-size: cover; background-position: center; background-repeat: no-repeat;
+      position: relative; width: 100%; aspect-ratio: 1 / 1; background-color: transparent;
+      background-image: none; background-size: cover; background-position: center; background-repeat: no-repeat;
       display: flex; justify-content: center; align-items: center;
-      border-radius: 7px; border: 1px solid transparent;
-      font-size: clamp(0.76rem, 3.1vw, 0.9rem); font-weight: bold; color: #FFCC00;
-      overflow: hidden; min-width: 0; min-height: 0;
+      border-radius: 7px; border: 1px solid transparent; overflow: visible; min-width: 0; min-height: 0;
     }
-    .slot-tile img { width: 100%; height: 100%; object-fit: contain; pointer-events: none; position: relative; z-index: 1; }
+    .slot-tile img { width: 100%; height: 100%; object-fit: contain; pointer-events: none; position: relative; z-index: 2; }
     .slot-tile.spinning { animation: pulse 0.1s infinite alternate; }
     .slot-tile.win-glow, .slot-tile.winning {
-      border-color: #FFCC00; box-shadow: 0 0 4px rgba(255, 204, 0, 0.55);
-      background-color: #332c08; z-index: 3;
+      border-color: rgba(255, 224, 90, 0.85);
+      background-color: rgba(95, 70, 5, 0.36);
+      z-index: 3;
+      animation: showcaseBouncePulse 1.3s ease-in-out infinite;
     }
-    .slot-tile.winning { animation: showcaseBounce 1.3s ease-in-out infinite; }
     @keyframes pulse { 0% { transform: scale(0.97); opacity: 0.85; } 100% { transform: scale(1.02); opacity: 1; } }
 
-    .showcase-cell.win-glow::after, .showcase-mult-box.win-glow::after,
-    .showcase-cell.winning::after, .showcase-mult-box.winning::after,
-    .slot-tile.win-glow::after, .slot-tile.winning::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      border-radius: inherit;
-      border: 1.5px solid rgba(255, 204, 0, 0.85);
-      box-shadow: inset 0 0 5px rgba(255, 204, 0, 0.42), inset 0 0 1px rgba(255, 243, 161, 0.55);
-      background: linear-gradient(180deg, rgba(255, 204, 0, 0.10) 0%, rgba(255, 204, 0, 0.02) 55%, rgba(255, 204, 0, 0.10) 100%);
-      pointer-events: none;
-      z-index: 4;
+    @keyframes showcaseBouncePulse {
+      0%, 100% {
+        transform: translateY(0) scale(1);
+        box-shadow: 0 0 4px 1px rgba(255, 224, 90, 0.35);
+        filter: brightness(0.98);
+      }
+      50% {
+        transform: translateY(-2px) scale(1.02);
+        box-shadow: 0 0 5px 2px rgba(255, 235, 130, 0.92);
+        filter: brightness(1.25);
+      }
     }
 
     .game-bottom-section { width: 100%; display: flex; flex-direction: column; align-items: center; flex-shrink: 0; padding-top: 4px; }
-    .bet-container { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 3px; margin-bottom: 6px; }
-    .bet-label { font-size: clamp(0.76rem, 3.2vw, 0.84rem); color: #cccccc; }
-    .bet-stepper { display: flex; align-items: center; justify-content: center; width: 100%; gap: 6px; }
-    .stepper-btn {
-      background-color: #222222; color: #FFCC00; border: 1px solid #444444;
-      width: clamp(32px, 8.8vw, 36px); height: clamp(32px, 8.8vw, 36px);
-      font-size: 1.15rem; font-weight: bold; border-radius: 6px; cursor: pointer;
-      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    .bet-container {
+      width: 100%; display: flex; flex-direction: column; align-items: center;
+      gap: 4px; margin-bottom: 6px; padding: 0;
+      background: transparent; border: none; box-shadow: none;
     }
-    .stepper-btn:hover { background-color: #333333; }
+    .bet-label { font-size: clamp(0.84rem, 3.6vw, 0.94rem); color: #FFCC00; font-weight: bold; }
+    .bet-stepper { display: flex; align-items: center; justify-content: center; width: 100%; gap: 6px; }
+    .stepper-img-btn {
+      background: transparent; border: none; padding: 0; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .stepper-img-btn img { width: 34px; height: 34px; object-fit: contain; pointer-events: none; }
     .bet-input {
-      flex: 1; max-width: 62%; padding: 6px; font-size: clamp(0.9rem, 3.8vw, 1rem);
-      background-color: #151515; border: 1px solid #444444; color: #ffffff;
+      flex: 1; max-width: 62%; padding: 7px 8px; font-size: clamp(0.9rem, 3.8vw, 1rem);
+      background-color: transparent;
+      background-size: 100% 100%; background-position: center; background-repeat: no-repeat;
+      border: none; color: #ffffff;
       border-radius: 6px; text-align: center; outline: none; font-weight: bold;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85);
     }
     .message {
-      font-size: clamp(0.84rem, 3.6vw, 0.95rem); margin-bottom: 6px; text-align: center;
-      min-height: 20px; display: flex; align-items: center; justify-content: center; gap: 4px; flex-wrap: wrap;
+      width: 100%; font-size: clamp(0.8rem, 3.4vw, 0.92rem); margin-bottom: 6px;
+      text-align: center; min-height: 20px; display: flex; align-items: center;
+      justify-content: center; gap: 4px; white-space: nowrap; overflow: hidden;
+      text-overflow: ellipsis; color: #cccccc; background: transparent; border: none; box-shadow: none;
     }
-    .message.win { color: #66BB6A; font-weight: bold; }
-    .message.error { color: #EF5350; }
-    .spin-btn {
-      background-color: #FF4500; color: #ffffff; border: none; width: 100%;
-      padding: clamp(9px, 2.5vw, 11px) 0; font-size: clamp(1.02rem, 4.2vw, 1.18rem);
-      font-weight: bold; cursor: pointer; border-radius: 8px; letter-spacing: 2px;
-      box-shadow: 0 4px 8px rgba(255, 69, 0, 0.3); user-select: none;
-      -webkit-user-select: none; -webkit-touch-callout: none; touch-action: manipulation;
+    .message.win { color: #FFCC00; font-weight: bold; }
+    .message.error { color: #EF5350; font-weight: bold; }
+    .spin-img-btn {
+      background: transparent; border: none; padding: 0; width: 100%;
+      cursor: pointer; display: flex; align-items: center; justify-content: center;
+      user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; touch-action: manipulation;
     }
-    .spin-btn:hover { background-color: #ff571a; }
-    .spin-btn.auto-active { background-color: #b71c1c; box-shadow: 0 4px 10px rgba(183, 28, 28, 0.45); }
-    .spin-btn:disabled { background-color: #552100; color: #888888; cursor: not-allowed; box-shadow: none; }
-    .spin-hint { margin-top: 4px; font-size: clamp(0.72rem, 3vw, 0.78rem); color: #aaaaaa; text-align: center; line-height: 1.3; }
+    .spin-img-btn img { width: 100%; max-height: 52px; object-fit: contain; pointer-events: none; }
+    .spin-img-btn.auto-active { filter: brightness(0.75) saturate(1.4); }
+    .spin-img-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .auto-spin-hint { font-size: clamp(0.74rem, 3vw, 0.82rem); color: #999999; margin-top: 4px; text-align: center; }
   </style>
 </head>
 <body>
+  <audio id="winAudioEl" preload="auto" playsinline></audio>
+  <div class="page-bg-layer" id="pageBgLayer" aria-hidden="true"></div>
   <div class="gold-bg-layer" id="goldBgLayer" aria-hidden="true"></div>
   <div class="win-gold-layer" id="winGoldLayer" aria-hidden="true"></div>
 
   <div class="unified-width game-top-section" id="gameTopSection">
-    <div class="top-nav">
-      <div class="brand-top-title">M I N I S L O T</div>
-      <div class="user-banner">
+    <div class="top-nav" id="topNav">
+      <div class="user-banner" id="userBanner">
         <div class="user-left-group" id="userLeftArea"><span>User:</span></div>
         <div class="user-right-slot" id="userSlotArea">
-          <button type="button" class="inline-login-btn" id="openLoginBtn">အကောင့်ဝင်ရန်</button>
+          <button type="button" class="img-action-btn" id="openLoginBtn" aria-label="Login">
+            <img id="loginBtnImg" alt="Login">
+          </button>
         </div>
       </div>
       <div class="header-bar">
-        <a href="https://t.me/JellySue" target="_blank" rel="noopener noreferrer" class="wallet-btn">💰 ငွေသွင်းငွေထုတ်</a>
+        <a href="https://t.me/JellySue" target="_blank" rel="noopener noreferrer" class="wallet-btn" id="payBtn">💰 ငွေသွင်းငွေထုတ်</a>
         <div class="score-display">
           <img src="default/image/gold.png" alt="Gold" class="gold-img" id="headerGoldImg">
           <span id="score">0</span>
@@ -405,10 +396,10 @@
 
   <div class="unified-width lobby-container" id="lobbyContainer">
     <div class="top-showcase-row" id="lobbyShowcaseRow">
-      <div class="showcase-cell show-anim-1"><img class="showcase-joker" src="default/image/gold.png" alt="Gold"></div>
-      <div class="showcase-cell show-anim-2"><img class="showcase-joker" src="default/image/gold.png" alt="Gold"></div>
-      <div class="showcase-cell show-anim-3"><img class="showcase-joker" src="default/image/gold.png" alt="Gold"></div>
-      <div class="showcase-mult-box show-anim-mult"><img class="showcase-special" src="default/image/gold.png" alt="Gold"></div>
+      <div class="showcase-cell"><img class="showcase-joker" src="default/image/default.png" alt="Gold"></div>
+      <div class="showcase-cell"><img class="showcase-joker" src="default/image/default.png" alt="Gold"></div>
+      <div class="showcase-cell"><img class="showcase-joker" src="default/image/default.png" alt="Gold"></div>
+      <div class="showcase-mult-box"><img class="showcase-special" src="default/image/default.png" alt="Gold"></div>
     </div>
     <div class="lobby-title">ကစားမည့် အခန်းကို ရွေးချယ်ပါ</div>
     <ul class="room-list" id="roomList"></ul>
@@ -459,7 +450,7 @@
   <div class="win-overlay" id="winOverlay">
     <div class="win-box">
       <div class="win-title" id="winTitle">BIG WIN</div>
-      <div class="win-amount-text" id="winAmountText">0 ပေါက်ပါသည်</div>
+      <div class="win-amount-text" id="winAmountText">+0 ပေါက်ပါသည်</div>
       <button type="button" class="win-ok-btn" id="winOkBtn">အိုကေ</button>
     </div>
   </div>
@@ -497,32 +488,43 @@
   <div class="unified-width game-container" id="gameContainer">
     <div class="game-play-scroll-area" id="gamePlayScrollArea">
       <div class="top-showcase-row" id="gameShowcaseRow">
-        <div class="showcase-cell show-anim-1"><img class="showcase-joker" src="default/image/gold.png" alt="Wild"></div>
-        <div class="showcase-cell show-anim-2"><img class="showcase-joker" src="default/image/gold.png" alt="Wild"></div>
-        <div class="showcase-cell show-anim-3"><img class="showcase-joker" src="default/image/gold.png" alt="Wild"></div>
-        <div class="showcase-mult-box show-anim-mult"><img class="showcase-special" src="default/image/gold.png" alt="Wild"></div>
+        <div class="showcase-cell"><img class="showcase-joker" src="default/image/default.png" alt=""></div>
+        <div class="showcase-cell"><img class="showcase-joker" src="default/image/default.png" alt=""></div>
+        <div class="showcase-cell"><img class="showcase-joker" src="default/image/default.png" alt=""></div>
+        <div class="showcase-mult-box"><img class="showcase-special" src="default/image/default.png" alt=""></div>
       </div>
       <div class="game-nav-bar">
-        <button type="button" class="back-lobby-btn" id="backLobbyBtn">← အခန်းရွေးရန်</button>
-        <button type="button" class="rule-btn" id="openRuleBtn">ဂိမ်းစည်းမျဉ်း</button>
+        <button type="button" class="nav-img-btn" id="backLobbyBtn" aria-label="Back">
+          <img id="backBtnImg" alt="">
+        </button>
+        <button type="button" class="nav-img-btn" id="openRuleBtn" aria-label="Info">
+          <img id="infoBtnImg" alt="">
+        </button>
       </div>
-      <div class="room-title" id="roomTitle">Hidden Gold</div>
-      <div class="board-3x4" id="board3x4"></div>
-      <div class="board-a-3x4" id="boardA3x4"></div>
+      <div class="game-board-frame" id="gameBoardFrame">
+        <div class="board-3x4" id="board3x4"></div>
+        <div class="board-a-3x4" id="boardA3x4"></div>
+      </div>
     </div>
 
     <div class="game-bottom-section" id="gameBottomSection">
-      <div class="bet-container">
+      <div class="bet-container" id="betContainer">
         <label class="bet-label" for="betInput">လောင်းကြေး သတ်မှတ်ရန် :</label>
         <div class="bet-stepper">
-          <button type="button" class="stepper-btn" id="minusBtn">-</button>
+          <button type="button" class="stepper-img-btn" id="minusBtn" aria-label="Minus">
+            <img id="minusBtnImg" alt="">
+          </button>
           <input type="number" id="betInput" class="bet-input" value="100" min="100" readonly>
-          <button type="button" class="stepper-btn" id="plusBtn">+</button>
+          <button type="button" class="stepper-img-btn" id="plusBtn" aria-label="Plus">
+            <img id="plusBtnImg" alt="">
+          </button>
         </div>
       </div>
-      <div class="message" id="message"><span>💡</span> ကံစမ်းရန် SPIN ကိုနှိပ်ပါ!</div>
-      <button class="spin-btn" id="spinBtn">SPIN</button>
-      <div class="spin-hint">Auto လှည့်ရန် SPIN ခလုပ်ကိုဖိထားပါ</div>
+      <div class="message" id="message"></div>
+      <button type="button" class="spin-img-btn" id="spinBtn" aria-label="Spin">
+        <img id="spinBtnImg" alt="">
+      </button>
+      <div class="auto-spin-hint">Auto လှည့်ရန် SPIN ခလုပ်ကိုဖိထားပါ</div>
     </div>
   </div>
 
@@ -530,29 +532,59 @@
     const WS_ENDPOINT = 'wss://yoyo-appease-quickstep.ngrok-free.dev';
     let IMAGE_FOLDER = 'b/image';
     let AUDIO_FOLDER = 'b/audio';
-    const DEFAULT_GOLD_IMAGE = 'default/image/gold.png';
+    const DEFAULT_IMAGE_FOLDER = 'default/image';
+    const DEFAULT_AUDIO_FOLDER = 'default/audio';
+    const DEFAULT_FALLBACK_IMAGE = 'default/image/default.png';
+    const GOLD_RAIN_IMAGE = 'default/image/gold.png';
     const ROOM_ASSET_CACHE_PREFIX = 'mini_slot_assets_v1_';
     const roomAssetReadyPromise = new Map();
 
+    let assetVersion = Date.now();
+    const roomAssetVersionMap = { a: Date.now(), b: Date.now() };
+
+    function getRoomVersion(modeOrFolder) {
+      const s = String(modeOrFolder || '').toLowerCase();
+      if (s === 'a' || s.startsWith('a/')) return roomAssetVersionMap.a;
+      if (s === 'b' || s.startsWith('b/')) return roomAssetVersionMap.b;
+      return assetVersion;
+    }
+
+    function withVersion(url, version) {
+      const raw = String(url || '').trim();
+      if (!raw || raw.startsWith('data:') || raw.startsWith('blob:')) return raw;
+      if (/[?&]v=/.test(raw)) return raw;
+      return `${raw}${raw.includes('?') ? '&' : '?'}v=${version}`;
+    }
+
+    const ROOM_FIRST_FILES = new Set([
+      '1.png', '2.png', '3.png', '4.png', '5.png', '6.png', '7.png',
+      'w.png', 'w2.png', 's.png',
+      '1x.png', '2x.png', '5x.png', '10x.png', '20x.png', '50x.png', '100x.png', '500x.png',
+      'cell_bg.png', 'board_bg.png', 'icon.png'
+    ]);
+
+    const COMMON_UI_IMAGES = {
+      bg: 'bg.png', titleBg: 'title_bg.png', userBg: 'user_bg.png',
+      payBtn: 'pay_btn.png', loginBtn: 'login_btn.png', logoutBtn: 'logout_btn.png',
+      backBtn: 'back_btn.png', infoBtn: 'info_btn.png', betBg: 'bet_bg.png',
+      plusBtn: 'plus_btn.png', minusBtn: 'minus_btn.png', spinBtn: 'spin_btn.png'
+    };
+
     const ROOM_ASSET_DEFAULTS = {
       b: {
-        images: ['1.png', '2.png', '3.png', '4.png', '5.png', '6.png', '7.png', 'w.png', 'w2.png', 's.png', 'bg.png', 'icon.png', 'i.png'],
+        images: ['1.png', '2.png', '3.png', '4.png', '5.png', '6.png', '7.png', 'w.png', 'w2.png', 's.png', 'board_bg.png', 'cell_bg.png', 'icon.png', 'i.png'],
         audio: ['spin.mp3', 'win.mp3']
       },
       a: {
-        images: ['1.png', '2.png', '3.png', '4.png', '5.png', 'w.png', '1x.png', '2x.png', '5x.png', '10x.png', '20x.png', '50x.png', '100x.png', '500x.png', 'bg.png', 'icon.png', 'i.png'],
+        images: ['1.png', '2.png', '3.png', '4.png', '5.png', 'w.png', '1x.png', '2x.png', '5x.png', '10x.png', '20x.png', '50x.png', '100x.png', '500x.png', 'board_bg.png', 'cell_bg.png', 'icon.png', 'i.png'],
         audio: ['spin.mp3', 'win.mp3']
       }
     };
 
-    const JOKER_SYMBOL_KEY = 'w';
-    const SPECIAL_SYMBOL_KEY = 's';
-    const SHARED_BG_FILE = 'bg.png';
-    const SAVED_USER_KEY = 'mini_slot_remember_user_v1';
-    const SAVED_PASS_KEY = 'mini_slot_remember_pass_v1';
-    const BOX_SHOW_DELAY_AFTER_ANIM_MS = 1000;
-    const REEL_STOP_STEP_MS = 500;
-    const SCATTER_ANTICIPATION_EXTRA_MS = 1000;
+    const JOKER_SYMBOL_KEY = 'w', SPECIAL_SYMBOL_KEY = 's';
+    const BOARD_BG_FILE = 'board_bg.png', CELL_BG_FILE = 'cell_bg.png';
+    const SAVED_USER_KEY = 'mini_slot_remember_user_v1', SAVED_PASS_KEY = 'mini_slot_remember_pass_v1';
+    const BOX_SHOW_DELAY_AFTER_ANIM_MS = 1000, REEL_STOP_STEP_MS = 500, SCATTER_ANTICIPATION_EXTRA_MS = 1000;
 
     const GRID_3X4_CELL_INDICES = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11];
     const REEL_COLUMNS_3X4 = [[0, 1, 2], [3, 4, 5], [6, 7, 8], [9, 10, 11]];
@@ -579,33 +611,28 @@
       { file: 's.png', count: 3, desc: '3 ခု = 5 | 4 ခု = 10 Free Spin' }
     ];
     const RULE_PAYOUT_TIERS_A = [
-      { file: '1.png', count: 3, desc: '( 10% )' },
-      { file: '2.png', count: 3, desc: '( 20% )' },
-      { file: '3.png', count: 3, desc: '( 30% )' },
-      { file: '4.png', count: 3, desc: '( 50% )' },
-      { file: '5.png', count: 3, desc: '( 100% )' },
-      { file: 'w.png', count: 3, desc: '( 200% )' }
+      { file: '1.png', count: 3, desc: '( 10% )' }, { file: '2.png', count: 3, desc: '( 20% )' },
+      { file: '3.png', count: 3, desc: '( 30% )' }, { file: '4.png', count: 3, desc: '( 50% )' },
+      { file: '5.png', count: 3, desc: '( 100% )' }, { file: 'w.png', count: 3, desc: '( 200% )' }
     ];
 
-    const LOBBY_ROOMS = [
-      { label: 'ROOM A', name: 'Hidden Gold' },
-      { label: 'ROOM 1', name: 'Mini Buffalo' }
-    ];
-
+    const LOBBY_ROOMS = [{ label: 'ROOM A', name: 'Hidden Gold' }, { label: 'ROOM 1', name: 'Mini Buffalo' }];
     const SLOT_SYMBOL_FILES = { '1': '1.png', '2': '2.png', '3': '3.png', '4': '4.png', '5': '5.png', '6': '6.png', '7': '7.png', 'w': 'w.png', 's': 's.png' };
     const REGULAR_SYMBOL_KEYS = ['1', '2', '3', '4', '5', '6', '7'];
     const FREE_SPIN_SPINNING_SYMBOL_KEYS = ['1', '2', '3', '4', '5', '6', '7', 'w'];
     const BET_STEPS = [100, 500, 1000, 2000, 5000, 10000, 20000, 50000, 100000];
 
     const $ = (id) => document.getElementById(id);
-    const goldBgLayer = $('goldBgLayer'), winGoldLayer = $('winGoldLayer');
+    const winAudioEl = $('winAudioEl');
+    const pageBgLayer = $('pageBgLayer'), goldBgLayer = $('goldBgLayer'), winGoldLayer = $('winGoldLayer');
+    const topNavEl = $('topNav'), userBannerEl = $('userBanner'), payBtnEl = $('payBtn');
     const userLeftArea = $('userLeftArea'), userSlotArea = $('userSlotArea');
     const lobbyContainer = $('lobbyContainer'), lobbyShowcaseRow = $('lobbyShowcaseRow'), gameShowcaseRow = $('gameShowcaseRow');
     const lobbyBottomText = $('lobbyBottomText'), roomListEl = $('roomList');
     const gameContainer = $('gameContainer'), gamePlayScrollArea = $('gamePlayScrollArea');
-    const backLobbyBtn = $('backLobbyBtn'), roomTitleEl = $('roomTitle');
+    const backLobbyBtn = $('backLobbyBtn'), gameBoardFrameEl = $('gameBoardFrame'), loaderRoomTitle = $('loaderRoomTitle');
     const board3x4El = $('board3x4'), boardA3x4El = $('boardA3x4'), headerGoldImg = $('headerGoldImg');
-    const loaderOverlay = $('loaderOverlay'), loaderRoomTitle = $('loaderRoomTitle'), progressFill = $('progressFill'), progressPercent = $('progressPercent');
+    const loaderOverlay = $('loaderOverlay'), progressFill = $('progressFill'), progressPercent = $('progressPercent');
     const freeSpinOverlay = $('freeSpinOverlay'), freeSpinDesc = $('freeSpinDesc'), freeSpinOkBtn = $('freeSpinOkBtn');
     const winOverlay = $('winOverlay'), winTitleEl = $('winTitle'), winAmountText = $('winAmountText'), winOkBtn = $('winOkBtn');
     const openRuleBtn = $('openRuleBtn'), ruleOverlay = $('ruleOverlay'), ruleNoteBox = $('ruleNoteBox'), ruleContent = $('ruleContent'), ruleOkBtn = $('ruleOkBtn');
@@ -621,7 +648,10 @@
     let currentUsername = '', currentPassword = '', isLoggedIn = false;
     let currentRoomTitle = 'ROOM A', pendingRoom = null, queuedSavedFreeSpin = null, isLoadingRoom = false;
     let currentAudio = null, soundStopTimer = null, multSpinInterval = null;
-    let winGoldFadeTimer = null, winGoldRemoveTimer = null, hasSharedBg = null;
+    let winGoldFadeTimer = null, winGoldRemoveTimer = null, hasCellBg = null;
+
+    const audioPool = new Map();
+    let audioPlaySeq = 0;
 
     let score = 0, previousScore = 0, isSpinning = false, pendingWinBoxLock = false;
     let isFreeSpinMode = false, pendingFreeSpinCount = 0, freeSpinsLeft = 0, freeSpinTotalWin = 0, pendingEndFreeSpinTotalWin = null;
@@ -632,7 +662,9 @@
     const cells = [], reelSpinningFlags = [false, false, false, false], modeACells = [], modeAMultCells = [];
 
     const imageSrc = (fileName) => `${IMAGE_FOLDER}/${fileName}`;
+    const defaultImageSrc = (fileName) => `${DEFAULT_IMAGE_FOLDER}/${fileName}`;
     const audioSrc = (fileName) => `${AUDIO_FOLDER}/${fileName}`;
+    const defaultAudioSrc = (fileName) => `${DEFAULT_AUDIO_FOLDER}/${fileName}`;
     const pickRandom = (arr) => arr[Math.floor(Math.random() * arr.length)];
     const getRoomDisplayName = (roomLabel) => (LOBBY_ROOMS.find((r) => r.label === roomLabel) || {}).name || roomLabel;
     const getCurrentRoomMode = () => {
@@ -640,13 +672,229 @@
       return (title.includes('room a') || title.includes('hidden gold') || title === 'a' || title.startsWith('room_a')) ? 'a' : 'b';
     };
 
+    function setStatusMessage(text, type = '', autoLeft = 0) {
+      messageEl.className = type ? `message ${type}` : 'message';
+      const prefix = autoLeft > 0 ? `AUTO ${autoLeft}` : '';
+      if (prefix && text) messageEl.textContent = `${prefix} | ${text}`;
+      else messageEl.textContent = prefix || text || '';
+    }
+
+    function resolveImageCandidates(urlOrFile) {
+      const raw = String(urlOrFile || '').trim();
+      if (!raw) return [withVersion(DEFAULT_FALLBACK_IMAGE, assetVersion)];
+      const list = [];
+      const add = (u, ver) => {
+        const bu = withVersion(u, ver);
+        if (bu && !list.includes(bu)) list.push(bu);
+      };
+      const parts = raw.split('/');
+      const fileName = parts[parts.length - 1];
+      const activeMode = IMAGE_FOLDER.startsWith('a/') ? 'a' : 'b';
+      if (ROOM_FIRST_FILES.has(fileName)) {
+        const target = raw.includes('/') ? raw : imageSrc(raw);
+        const targetMode = target.startsWith('a/') ? 'a' : (target.startsWith('b/') ? 'b' : activeMode);
+        add(target, getRoomVersion(targetMode));
+        add(defaultImageSrc(fileName), assetVersion);
+        add(DEFAULT_FALLBACK_IMAGE, assetVersion);
+        return list;
+      }
+      add(defaultImageSrc(fileName), assetVersion);
+      add(DEFAULT_FALLBACK_IMAGE, assetVersion);
+      return list;
+    }
+
+    function resolveAudioCandidates(fileName) {
+      const raw = String(fileName || '').trim();
+      if (!raw) return [];
+      const list = [];
+      const add = (u, ver) => {
+        const bu = withVersion(u, ver);
+        if (bu && !list.includes(bu)) list.push(bu);
+      };
+      const activeMode = AUDIO_FOLDER.startsWith('a/') ? 'a' : 'b';
+      if (raw.includes('/')) {
+        const mode = raw.startsWith('a/') ? 'a' : (raw.startsWith('b/') ? 'b' : activeMode);
+        add(raw, getRoomVersion(mode));
+        const parts = raw.split('/');
+        add(defaultAudioSrc(parts[parts.length - 1]), assetVersion);
+      } else {
+        add(audioSrc(raw), getRoomVersion(activeMode));
+        add(defaultAudioSrc(raw), assetVersion);
+      }
+      return list;
+    }
+
+    function primeWinAudio() {
+      const candidates = resolveAudioCandidates('win.mp3');
+      if (!candidates.length || !winAudioEl) return;
+      try {
+        winAudioEl.pause();
+        winAudioEl.loop = false;
+        winAudioEl.muted = false;
+        winAudioEl.preload = 'auto';
+        winAudioEl.src = candidates[0];
+        winAudioEl.load();
+      } catch (_) {}
+    }
+
+    function playWinBoxSound() {
+      stopRoomSound();
+      const candidates = resolveAudioCandidates('win.mp3');
+      if (!candidates.length || !winAudioEl) return;
+      let idx = 0;
+      const tryNext = () => {
+        if (idx >= candidates.length) return;
+        const url = candidates[idx++];
+        winAudioEl.onerror = tryNext;
+        try {
+          winAudioEl.pause();
+          winAudioEl.loop = false;
+          winAudioEl.muted = false;
+          winAudioEl.volume = 1.0;
+          winAudioEl.src = url;
+          winAudioEl.currentTime = 0;
+          const p = winAudioEl.play();
+          if (p && typeof p.catch === 'function') p.catch(tryNext);
+        } catch (_) {
+          tryNext();
+        }
+      };
+      tryNext();
+    }
+
+    function stopRoomSound() {
+      audioPlaySeq++;
+      if (soundStopTimer) { clearTimeout(soundStopTimer); soundStopTimer = null; }
+      if (winAudioEl) {
+        winAudioEl.onerror = null;
+        try { winAudioEl.pause(); winAudioEl.currentTime = 0; winAudioEl.loop = false; } catch (_) {}
+      }
+      if (currentAudio) {
+        currentAudio.onended = null;
+        currentAudio.onerror = null;
+        try { currentAudio.pause(); currentAudio.currentTime = 0; currentAudio.loop = false; } catch (_) {}
+        currentAudio = null;
+      }
+    }
+
+    function playRoomSound(fileName, { loop = false, durationMs = 0 } = {}) {
+      if (fileName === 'win.mp3') {
+        playWinBoxSound();
+        return;
+      }
+      stopRoomSound();
+      const seq = audioPlaySeq;
+      const candidates = resolveAudioCandidates(fileName);
+      if (!candidates.length) return;
+
+      const activeMode = AUDIO_FOLDER.startsWith('a/') ? 'a' : 'b';
+      const poolKey = `${AUDIO_FOLDER}/${fileName}@${getRoomVersion(activeMode)}`;
+      const audio = loop ? (audioPool.get(poolKey) || new Audio()) : new Audio();
+      if (loop) audioPool.set(poolKey, audio);
+      currentAudio = audio;
+
+      let idx = 0;
+      const tryNext = () => {
+        if (seq !== audioPlaySeq) return;
+        if (idx >= candidates.length) return;
+        const url = candidates[idx++];
+
+        audio.onerror = () => {
+          if (seq !== audioPlaySeq) return;
+          tryNext();
+        };
+
+        try {
+          audio.pause();
+          audio.loop = Boolean(loop);
+          audio.volume = 1.0;
+          audio.preload = 'auto';
+          const targetHref = new URL(url, window.location.href).href;
+          if (!loop || audio.src !== targetHref) {
+            audio.src = url;
+            audio.load();
+          } else {
+            audio.currentTime = 0;
+          }
+
+          const playPromise = audio.play();
+          if (playPromise && typeof playPromise.then === 'function') {
+            playPromise.then(() => {
+              if (seq !== audioPlaySeq) { audio.pause(); return; }
+              if (durationMs > 0) {
+                soundStopTimer = setTimeout(() => {
+                  if (seq === audioPlaySeq && currentAudio === audio) stopRoomSound();
+                }, durationMs);
+              }
+            }).catch((err) => {
+              if (seq !== audioPlaySeq) return;
+              if (err && err.name === 'AbortError') return;
+              tryNext();
+            });
+          }
+        } catch (_) {
+          tryNext();
+        }
+      };
+
+      tryNext();
+    }
+
+    function tryCandidatesSequentially(candidates, onSuccess, onExhausted) {
+      let idx = 0;
+      const attempt = () => {
+        if (idx >= candidates.length) { if (typeof onExhausted === 'function') onExhausted(); return; }
+        const url = candidates[idx++];
+        const probe = new Image();
+        probe.onload = () => onSuccess(url);
+        probe.onerror = attempt;
+        probe.src = url;
+      };
+      attempt();
+    }
+
+    function applyBgWithDefault(el, url) {
+      if (!el) return;
+      tryCandidatesSequentially(resolveImageCandidates(url), (u) => { el.style.backgroundImage = `url("${u}")`; }, () => { el.style.backgroundImage = `url("${withVersion(DEFAULT_FALLBACK_IMAGE, assetVersion)}")`; });
+    }
+    function applyImgWithDefault(imgEl, url) {
+      if (!imgEl) return;
+      tryCandidatesSequentially(resolveImageCandidates(url), (u) => { imgEl.src = u; }, () => { imgEl.src = withVersion(DEFAULT_FALLBACK_IMAGE, assetVersion); });
+    }
+    function applyPayBtnBg() {
+      if (!payBtnEl) return;
+      tryCandidatesSequentially(resolveImageCandidates(COMMON_UI_IMAGES.payBtn), (u) => { payBtnEl.style.backgroundImage = `url("${u}")`; }, () => { payBtnEl.style.backgroundImage = `url("${withVersion(DEFAULT_FALLBACK_IMAGE, assetVersion)}")`; });
+    }
+    function applyCommonUIImages() {
+      applyBgWithDefault(pageBgLayer, COMMON_UI_IMAGES.bg); applyBgWithDefault(topNavEl, COMMON_UI_IMAGES.titleBg);
+      applyBgWithDefault(userBannerEl, COMMON_UI_IMAGES.userBg); applyPayBtnBg(); applyBgWithDefault(betInput, COMMON_UI_IMAGES.betBg);
+      applyImgWithDefault(headerGoldImg, 'gold.png');
+      applyImgWithDefault($('loginBtnImg'), COMMON_UI_IMAGES.loginBtn); applyImgWithDefault($('logoutBtnImg'), COMMON_UI_IMAGES.logoutBtn);
+      applyImgWithDefault($('backBtnImg'), COMMON_UI_IMAGES.backBtn); applyImgWithDefault($('infoBtnImg'), COMMON_UI_IMAGES.infoBtn);
+      applyImgWithDefault($('minusBtnImg'), COMMON_UI_IMAGES.minusBtn); applyImgWithDefault($('plusBtnImg'), COMMON_UI_IMAGES.plusBtn);
+      applyImgWithDefault($('spinBtnImg'), COMMON_UI_IMAGES.spinBtn);
+    }
+    function applyBoardBg(mode) { applyBgWithDefault(gameBoardFrameEl, `${mode === 'a' ? 'a' : 'b'}/image/${BOARD_BG_FILE}`); }
     function applyRoomFolders(mode) {
       const safeMode = mode === 'a' ? 'a' : 'b';
-      IMAGE_FOLDER = `${safeMode}/image`;
-      AUDIO_FOLDER = `${safeMode}/audio`;
-      hasSharedBg = null;
-      if (headerGoldImg) headerGoldImg.src = DEFAULT_GOLD_IMAGE;
-      initFallingGoldBackground();
+      IMAGE_FOLDER = `${safeMode}/image`; AUDIO_FOLDER = `${safeMode}/audio`; hasCellBg = null;
+      applyBoardBg(safeMode); applyCommonUIImages(); initFallingGoldBackground();
+      primeWinAudio();
+    }
+
+    async function clearAllRoomCaches() {
+      audioPool.forEach((audio) => {
+        try { audio.pause(); audio.src = ''; } catch (_) {}
+      });
+      audioPool.clear();
+      stopRoomSound();
+
+      if ('caches' in window) {
+        try {
+          const keys = await caches.keys();
+          await Promise.all(keys.map((k) => caches.delete(k)));
+        } catch (_) {}
+      }
     }
 
     async function preloadRoomAssets(mode, onProgress) {
@@ -654,32 +902,49 @@
       if (roomAssetReadyPromise.has(safeMode)) return roomAssetReadyPromise.get(safeMode);
 
       const task = (async () => {
-        const defaults = ROOM_ASSET_DEFAULTS[safeMode] || ROOM_ASSET_DEFAULTS.b;
-        const urls = [
-          DEFAULT_GOLD_IMAGE,
-          ...(defaults.images || []).map((f) => `${safeMode}/image/${f}`),
-          ...(defaults.audio || []).map((f) => `${safeMode}/audio/${f}`)
-        ];
+        await clearAllRoomCaches();
 
+        const ver = Date.now();
+        assetVersion = ver;
+        roomAssetVersionMap[safeMode] = ver;
+
+        const defaults = ROOM_ASSET_DEFAULTS[safeMode] || ROOM_ASSET_DEFAULTS.b;
+        const roomImages = (defaults.images || []).map((f) => `${safeMode}/image/${f}`);
+        const roomAudio = (defaults.audio || []).map((f) => `${safeMode}/audio/${f}`);
+        const commonImages = [
+          ...Object.values(COMMON_UI_IMAGES).map((f) => `${DEFAULT_IMAGE_FOLDER}/${f}`),
+          DEFAULT_FALLBACK_IMAGE,
+          GOLD_RAIN_IMAGE
+        ];
+        const commonAudio = (defaults.audio || []).map((f) => `${DEFAULT_AUDIO_FOLDER}/${f}`);
+
+        const urls = Array.from(new Set([...roomImages, ...roomAudio, ...commonImages, ...commonAudio]));
         let cache = null;
         if ('caches' in window) {
           try {
-            await caches.delete(`${ROOM_ASSET_CACHE_PREFIX}${safeMode}`);
-            cache = await caches.open(`${ROOM_ASSET_CACHE_PREFIX}${safeMode}`);
+            cache = await caches.open(`${ROOM_ASSET_CACHE_PREFIX}${safeMode}_${ver}`);
           } catch (_) {}
         }
 
         let done = 0;
         const total = Math.max(1, urls.length);
+
         await Promise.all(urls.map(async (url) => {
+          const bustedUrl = withVersion(url, ver);
           try {
-            const res = await fetch(url, { cache: 'reload' });
+            const res = await fetch(bustedUrl, { cache: 'no-store' });
             if (res.ok && cache) await cache.put(url, res.clone());
           } catch (_) {}
-          if (url.match(/\.(png|jpe?g|webp|gif)$/i)) {
-            const probe = new Image();
-            probe.src = `${url}?t=${Date.now()}`;
+
+          if (/\.(png|jpe?g|webp|gif)$/i.test(url)) {
+            await new Promise((resolve) => {
+              const probe = new Image();
+              probe.onload = resolve;
+              probe.onerror = resolve;
+              probe.src = bustedUrl;
+            });
           }
+
           done++;
           if (typeof onProgress === 'function') onProgress(Math.round((done / total) * 100));
         }));
@@ -691,140 +956,72 @@
 
     const clearReelStopTimers = () => { reelStopTimers.forEach((t) => clearTimeout(t)); reelStopTimers = []; };
     const isInFreeSpinDisplayMode = () => Boolean(isFreeSpinMode || freeSpinsLeft > 0);
-    const isBoxPendingForAmount = (winAmount, { isFreeRound = false, freeSpinAward = 0 } = {}) => {
-      if (!isFreeRound && freeSpinAward > 0) return true;
-      return winAmount >= activeBetAmount * (getCurrentRoomMode() === 'a' ? 10 : 5);
-    };
-    const isSpinBlockedByBox = () => Boolean(
-      (freeSpinOverlay.style.display && freeSpinOverlay.style.display !== 'none') ||
-      (winOverlay.style.display && winOverlay.style.display !== 'none') ||
-      pendingWinBoxLock || boxDelayTimer
-    );
-
+    const isBoxPendingForAmount = (winAmount, { isFreeRound = false, freeSpinAward = 0 } = {}) => (!isFreeRound && freeSpinAward > 0) ? true : (winAmount >= activeBetAmount * (getCurrentRoomMode() === 'a' ? 10 : 5));
+    const isSpinBlockedByBox = () => Boolean((freeSpinOverlay.style.display && freeSpinOverlay.style.display !== 'none') || (winOverlay.style.display && winOverlay.style.display !== 'none') || pendingWinBoxLock || boxDelayTimer);
     function clearLongPressTimer() { if (longPressTimer) { clearTimeout(longPressTimer); longPressTimer = null; } }
-    function syncSpinLockWithModalBoxes() {
-      if (isSpinBlockedByBox()) { clearLongPressTimer(); spinBtn.disabled = true; }
-      else updateSpinButtonUI();
-    }
-
+    function syncSpinLockWithModalBoxes() { if (isSpinBlockedByBox()) { clearLongPressTimer(); spinBtn.disabled = true; } else updateSpinButtonUI(); }
     function showOverlay(overlayEl, displayMode = 'flex') {
-      if (!overlayEl) return;
-      overlayEl.style.display = displayMode;
-      if (overlayEl === winOverlay || overlayEl === freeSpinOverlay) {
-        triggerWinGoldRain();
-        playRoomSound('win.mp3', { loop: false });
-      }
+      if (!overlayEl) return; overlayEl.style.display = displayMode;
+      if (overlayEl === winOverlay || overlayEl === freeSpinOverlay) { triggerWinGoldRain(); playWinBoxSound(); }
       syncSpinLockWithModalBoxes();
     }
     function hideOverlay(overlayEl) { if (overlayEl) { overlayEl.style.display = 'none'; syncSpinLockWithModalBoxes(); } }
-
     function parseFreeSpinToken(token) {
       const m = String(token || '').trim().match(/^(\d+)f(\d+)$/i);
-      if (!m) return null;
-      const count = parseInt(m[1], 10), bet = parseInt(m[2], 10);
+      if (!m) return null; const count = parseInt(m[1], 10), bet = parseInt(m[2], 10);
       return count > 0 && bet > 0 ? { count, bet } : null;
     }
-
     function clearBoxDelayTimer() { if (boxDelayTimer) { clearTimeout(boxDelayTimer); boxDelayTimer = null; } }
     function scheduleBoxAfterSpinStops(showFn) {
-      pendingWinBoxLock = true;
-      syncSpinLockWithModalBoxes();
-      clearBoxDelayTimer();
+      pendingWinBoxLock = true; syncSpinLockWithModalBoxes(); clearBoxDelayTimer();
       boxDelayTimer = setTimeout(() => { boxDelayTimer = null; showFn(); syncSpinLockWithModalBoxes(); }, BOX_SHOW_DELAY_AFTER_ANIM_MS);
     }
-
     function clampBetToScore(currentScore) {
       const validSteps = BET_STEPS.filter((s) => s <= currentScore);
       const chosen = validSteps.length ? validSteps[validSteps.length - 1] : BET_STEPS[0];
       if ((parseInt(betInput.value, 10) || BET_STEPS[0]) > currentScore) betInput.value = chosen;
     }
     function updateScoreDisplay(newScoreValue) {
-      if (typeof newScoreValue === 'number' && !isNaN(newScoreValue)) {
-        score = Math.max(0, newScoreValue);
-        scoreEl.textContent = score;
-        clampBetToScore(score);
-      }
+      if (typeof newScoreValue === 'number' && !isNaN(newScoreValue)) { score = Math.max(0, newScoreValue); scoreEl.textContent = score; clampBetToScore(score); }
     }
-
     function closeSocketQuietly() {
-      if (!socket) return;
-      suppressCloseAlert = true;
+      if (!socket) return; suppressCloseAlert = true;
       try { if (socket.readyState === WebSocket.OPEN || socket.readyState === WebSocket.CONNECTING) socket.close(); } catch (_) {}
     }
-
-    function getSavedCredentials() {
-      try { return { username: localStorage.getItem(SAVED_USER_KEY) || '', password: localStorage.getItem(SAVED_PASS_KEY) || '' }; }
-      catch (_) { return { username: '', password: '' }; }
-    }
-    function saveCredentials(username, password) {
-      try {
-        if (username) localStorage.setItem(SAVED_USER_KEY, username);
-        if (password) localStorage.setItem(SAVED_PASS_KEY, password);
-      } catch (_) {}
-    }
-    function fillSavedCredentialsIntoInputs() {
-      const saved = getSavedCredentials();
-      if (saved.username) usernameInput.value = saved.username;
-      if (saved.password) passwordInput.value = saved.password;
-    }
-    function openLoginModalWithRemember(errorText = '') {
-      fillSavedCredentialsIntoInputs();
-      loginError.textContent = errorText;
-      showOverlay(loginOverlay, 'flex');
-    }
+    function getSavedCredentials() { try { return { username: localStorage.getItem(SAVED_USER_KEY) || '', password: localStorage.getItem(SAVED_PASS_KEY) || '' }; } catch (_) { return { username: '', password: '' }; } }
+    function saveCredentials(username, password) { try { if (username) localStorage.setItem(SAVED_USER_KEY, username); if (password) localStorage.setItem(SAVED_PASS_KEY, password); } catch (_) {} }
+    function fillSavedCredentialsIntoInputs() { const s = getSavedCredentials(); if (s.username) usernameInput.value = s.username; if (s.password) passwordInput.value = s.password; }
+    function openLoginModalWithRemember(errorText = '') { fillSavedCredentialsIntoInputs(); loginError.textContent = errorText; showOverlay(loginOverlay, 'flex'); }
 
     function build3x4BoardDom() {
       board3x4El.innerHTML = ''; cells.length = 0;
       GRID_3X4_CELL_INDICES.forEach((idx) => {
-        const tile = document.createElement('div');
-        tile.className = 'slot-tile';
-        tile.innerHTML = `<img src="${imageSrc('5.png')}" alt="5">`;
-        board3x4El.appendChild(tile);
-        cells[idx] = tile;
+        const tile = document.createElement('div'); tile.className = 'slot-tile';
+        tile.innerHTML = `<img src="${withVersion(imageSrc('5.png'), getRoomVersion('b'))}" alt="">`;
+        applyImgWithDefault(tile.querySelector('img'), '5.png');
+        board3x4El.appendChild(tile); cells[idx] = tile;
       });
     }
     function buildBoardA3x4Dom() {
       boardA3x4El.innerHTML = ''; modeACells.length = 0; modeAMultCells.length = 0;
       GRID_A_3X4_LAYOUT.forEach((slot) => {
-        const tile = document.createElement('div');
-        tile.className = 'slot-tile';
-        tile.innerHTML = `<img src="" alt="${slot.type === 'mult' ? '1x' : '1'}">`;
-        boardA3x4El.appendChild(tile);
-        if (slot.type === 'mult') modeAMultCells[slot.index] = tile;
-        else modeACells[slot.index] = tile;
+        const tile = document.createElement('div'); tile.className = 'slot-tile';
+        tile.innerHTML = `<img src="" alt="">`; boardA3x4El.appendChild(tile);
+        if (slot.type === 'mult') modeAMultCells[slot.index] = tile; else modeACells[slot.index] = tile;
       });
     }
-    build3x4BoardDom();
-    buildBoardA3x4Dom();
+    build3x4BoardDom(); buildBoardA3x4Dom();
 
-    function syncRoomBoardVisibility() {
-      const isA = getCurrentRoomMode() === 'a';
-      board3x4El.style.display = isA ? 'none' : 'grid';
-      boardA3x4El.style.display = isA ? 'grid' : 'none';
-    }
-
-    function renderModeASymbol(cell, key) {
-      if (!cell) return '1';
-      const normalizedKey = ROOM_A_SYMBOL_FILES[key] ? key : '1';
-      cell.innerHTML = `<img src="${imageSrc(ROOM_A_SYMBOL_FILES[normalizedKey])}" alt="${normalizedKey}">`;
-      applySharedBg(cell);
-      return normalizedKey;
-    }
-    function renderModeAMultiplier(multCell, multNum) {
-      if (!multCell) return;
-      const normalizedMult = ROOM_A_MULTIPLIER_FILES[multNum] ? multNum : 1;
-      multCell.innerHTML = `<img src="${imageSrc(ROOM_A_MULTIPLIER_FILES[normalizedMult])}" alt="${normalizedMult}x">`;
-      applySharedBg(multCell);
-    }
+    function syncRoomBoardVisibility() { const isA = getCurrentRoomMode() === 'a'; board3x4El.style.display = isA ? 'none' : 'grid'; boardA3x4El.style.display = isA ? 'grid' : 'none'; }
+    function setCellImageWithFallback(cell, fileName) { if (!cell) return; cell.innerHTML = `<img alt="">`; applyImgWithDefault(cell.querySelector('img'), fileName); applyCellBg(cell); }
+    function renderModeASymbol(cell, key) { const k = ROOM_A_SYMBOL_FILES[key] ? key : '1'; setCellImageWithFallback(cell, ROOM_A_SYMBOL_FILES[k]); return k; }
+    function renderModeAMultiplier(multCell, multNum) { setCellImageWithFallback(multCell, ROOM_A_MULTIPLIER_FILES[ROOM_A_MULTIPLIER_FILES[multNum] ? multNum : 1]); }
     function loadInitialBoardAImages() {
       const symKeys = Object.keys(ROOM_A_SYMBOL_FILES), multVals = Object.values(ROOM_A_MULTIPLIER_MAP);
       modeACells.forEach((c) => c && renderModeASymbol(c, pickRandom(symKeys)));
       modeAMultCells.forEach((m) => m && renderModeAMultiplier(m, pickRandom(multVals)));
     }
-    function loadInitialBoardImages() {
-      const pool = Object.keys(SLOT_SYMBOL_FILES);
-      cells.forEach((c) => c && renderSymbol(c, pickRandom(pool)));
-    }
+    function loadInitialBoardImages() { const pool = Object.keys(SLOT_SYMBOL_FILES); cells.forEach((c) => c && renderSymbol(c, pickRandom(pool))); }
 
     function renderRuleModalRows() {
       const mode = getCurrentRoomMode();
@@ -833,437 +1030,236 @@
         : '• Reel 1 → Reel 2 → Reel 3 (သို့မဟုတ် Reel 4) ဆက်တိုက် ၃ ခုနှင့်အထက် တူမှ ပေါက်ပါသည်။<br>• Scatter (s) သည် ဘယ် Reel မှာပဲ ကျော်ကျော် ၃ ခုနှင့်အထက် ကျရင် Free Spin ရပါသည်။<br>• Wild (w) သည် Scatter (s) မှလွဲ၍ ကျန်ပုံများကို အစားထိုးနိုင်ပါသည်။';
       const tiers = mode === 'a' ? RULE_PAYOUT_TIERS_A : RULE_PAYOUT_TIERS_B;
       ruleContent.innerHTML = tiers.map((tier) => {
-        const icons = Array.from({ length: tier.count || 3 }, () => `<img class="rule-mini-icon" alt="${tier.file}" src="${imageSrc(tier.file)}">`).join('');
+        const count = Math.max(1, parseInt(tier.count, 10) || 3);
+        const icons = Array.from({ length: count }, (_, idx) => `<div class="rule-icon-chip"><img class="rule-mini-icon" alt="" data-rule-file="${tier.file}" src="${withVersion(imageSrc(tier.file), getRoomVersion(mode))}"><span class="rule-icon-count">${idx + 1}</span></div>`).join('');
         return `<div class="rule-row"><div class="rule-icons">${icons}</div><span class="rule-pct">${tier.desc}</span></div>`;
       }).join('');
+      ruleContent.querySelectorAll('img[data-rule-file]').forEach((img) => applyImgWithDefault(img, img.getAttribute('data-rule-file')));
     }
 
-    function clearWinGoldTimers() {
-      if (winGoldFadeTimer) { clearTimeout(winGoldFadeTimer); winGoldFadeTimer = null; }
-      if (winGoldRemoveTimer) { clearTimeout(winGoldRemoveTimer); winGoldRemoveTimer = null; }
-    }
+    function clearWinGoldTimers() { if (winGoldFadeTimer) { clearTimeout(winGoldFadeTimer); winGoldFadeTimer = null; } if (winGoldRemoveTimer) { clearTimeout(winGoldRemoveTimer); winGoldRemoveTimer = null; } }
     function fadeOutAndHideWinGold() {
-      clearWinGoldTimers();
-      if (winGoldLayer.style.display === 'none') return;
+      clearWinGoldTimers(); if (winGoldLayer.style.display === 'none') return;
       winGoldLayer.classList.add('fading-out');
-      winGoldRemoveTimer = setTimeout(() => {
-        winGoldLayer.style.display = 'none';
-        winGoldLayer.classList.remove('fading-out');
-        winGoldLayer.innerHTML = '';
-      }, 650);
+      winGoldRemoveTimer = setTimeout(() => { winGoldLayer.style.display = 'none'; winGoldLayer.classList.remove('fading-out'); winGoldLayer.innerHTML = ''; }, 650);
+    }
+    function applyGoldRainImages(container, selector) {
+      const candidates = resolveImageCandidates('gold.png');
+      container.querySelectorAll(selector).forEach((img) => {
+        tryCandidatesSequentially(candidates, (u) => { img.src = u; }, () => { img.src = withVersion(DEFAULT_FALLBACK_IMAGE, assetVersion); });
+      });
     }
     function triggerWinGoldRain() {
-      clearWinGoldTimers();
-      winGoldLayer.classList.remove('fading-out');
-      winGoldLayer.style.opacity = '0.8';
-      winGoldLayer.style.display = 'block';
+      clearWinGoldTimers(); winGoldLayer.classList.remove('fading-out'); winGoldLayer.style.opacity = '0.8'; winGoldLayer.style.display = 'block';
+      const rainSrc = withVersion(GOLD_RAIN_IMAGE, assetVersion);
       winGoldLayer.innerHTML = Array.from({ length: 24 }, (_, i) => {
-        const size = 22 + (i % 5) * 8;
-        const duration = 2.2 + (i % 6) * 0.45;
-        const delay = -((i * 0.25) % duration);
-        return `<img src="${DEFAULT_GOLD_IMAGE}" alt="" class="win-falling-gold" style="width:${size}px;height:${size}px;left:${((i * 37) % 94) + 2}%;opacity:0.8;animation-duration:${duration}s;animation-delay:${delay}s;">`;
+        const size = 22 + (i % 5) * 8, duration = 2.2 + (i % 6) * 0.45, delay = -((i * 0.25) % duration);
+        return `<img src="${rainSrc}" alt="" class="win-falling-gold" style="width:${size}px;height:${size}px;left:${((i * 37) % 94) + 2}%;opacity:0.8;animation-duration:${duration}s;animation-delay:${delay}s;">`;
       }).join('');
+      applyGoldRainImages(winGoldLayer, '.win-falling-gold');
       winGoldFadeTimer = setTimeout(fadeOutAndHideWinGold, 15000);
     }
     winGoldLayer.addEventListener('pointerdown', fadeOutAndHideWinGold);
     winGoldLayer.addEventListener('click', fadeOutAndHideWinGold);
 
-    function stopRoomSound() {
-      if (soundStopTimer) { clearTimeout(soundStopTimer); soundStopTimer = null; }
-      if (currentAudio) {
-        try { currentAudio.pause(); currentAudio.currentTime = 0; currentAudio.loop = false; } catch (_) {}
-        currentAudio = null;
-      }
-    }
-    function playRoomSound(fileName, { loop = false, durationMs = 0 } = {}) {
-      stopRoomSound();
-      if (!fileName) return;
-      try {
-        const audio = new Audio(audioSrc(fileName));
-        audio.preload = 'auto';
-        audio.loop = Boolean(loop);
-        audio.volume = 1.0;
-        currentAudio = audio;
-        const p = audio.play();
-        if (p && typeof p.then === 'function') {
-          p.then(() => {
-            if (durationMs > 0) soundStopTimer = setTimeout(() => { if (currentAudio === audio) stopRoomSound(); }, durationMs);
-          }).catch(() => {});
-        }
-      } catch (_) {}
-    }
-
     function initFallingGoldBackground() {
+      const rainSrc = withVersion(GOLD_RAIN_IMAGE, assetVersion);
       goldBgLayer.innerHTML = Array.from({ length: 24 }, (_, i) => {
-        const size = 22 + (i % 5) * 8;
-        const duration = 7 + (i % 7) * 1.8;
-        const delay = -((i * 1.45) % duration);
-        const blurPx = (0.6 + (i % 4) * 0.53).toFixed(1);
-        const opacity = (0.16 + (i % 4) * 0.05).toFixed(2);
-        return `<img src="${DEFAULT_GOLD_IMAGE}" alt="" class="falling-gold" style="width:${size}px;height:${size}px;left:${((i * 37) % 94) + 2}%;filter:blur(${blurPx}px);opacity:${opacity};animation-duration:${duration}s;animation-delay:${delay}s;">`;
+        const size = 22 + (i % 5) * 8, duration = 7 + (i % 7) * 1.8, delay = -((i * 1.45) % duration);
+        const blurPx = (0.6 + (i % 4) * 0.53).toFixed(1), opacity = (0.16 + (i % 4) * 0.05).toFixed(2);
+        return `<img src="${rainSrc}" alt="" class="falling-gold" style="width:${size}px;height:${size}px;left:${((i * 37) % 94) + 2}%;filter:blur(${blurPx}px);opacity:${opacity};animation-duration:${duration}s;animation-delay:${delay}s;">`;
       }).join('');
+      applyGoldRainImages(goldBgLayer, '.falling-gold');
     }
-
-    function syncLayoutMode() {
-      const isGameVisible = gameContainer.style.display !== 'none' && lobbyContainer.style.display === 'none';
-      document.body.classList.toggle('game-active', isGameVisible);
-      lobbyBottomText.style.display = isGameVisible ? 'none' : 'block';
-    }
+    function syncLayoutMode() { const isGameVisible = gameContainer.style.display !== 'none' && lobbyContainer.style.display === 'none'; document.body.classList.toggle('game-active', isGameVisible); lobbyBottomText.style.display = isGameVisible ? 'none' : 'block'; }
 
     function renderRooms() {
       roomListEl.innerHTML = '';
       LOBBY_ROOMS.forEach((room) => {
-        const li = document.createElement('li');
-        li.className = 'room-item';
-        li.dataset.label = room.label;
-        const roomMode = room.label.toLowerCase().includes('room a') ? 'a' : 'b';
-        const img = document.createElement('img');
-        img.className = 'room-thumb';
-        img.alt = room.name;
-        img.onerror = function () {
-          if (this.dataset.fbStep === '1') { this.dataset.fbStep = '2'; this.src = `${roomMode}/image/${JOKER_SYMBOL_KEY}.png`; }
-          else { this.dataset.fbStep = '1'; this.src = `${roomMode}/image/i.png`; }
-        };
-        img.src = `${roomMode}/image/icon.png`;
-        const span = document.createElement('span');
-        span.className = 'room-name';
-        span.textContent = room.name;
+        const li = document.createElement('li'); li.className = 'room-item'; li.dataset.label = room.label;
+        const img = document.createElement('img'); img.className = 'room-thumb'; img.alt = room.name;
+        applyImgWithDefault(img, `${room.label.toLowerCase().includes('room a') ? 'a' : 'b'}/image/icon.png`);
+        const span = document.createElement('span'); span.className = 'room-name'; span.textContent = room.name;
         li.append(img, span);
         li.addEventListener('click', () => {
           if (isSpinning || isLoadingRoom || autoSpinRemaining > 0 || freeSpinsLeft > 0 || pendingWinBoxLock) return;
-          if (!isLoggedIn) {
-            pendingRoom = { label: room.label };
-            openLoginModalWithRemember('⚠️ ဂိမ်းကစားရန် အရင် အကောင့်ဝင်ပေးပါ။');
-            return;
-          }
+          if (!isLoggedIn) { pendingRoom = { label: room.label }; openLoginModalWithRemember('⚠️ ဂိမ်းကစားရန် အရင် အကောင့်ဝင်ပေးပါ။'); return; }
           enterRoom(room.label);
         });
         roomListEl.appendChild(li);
       });
     }
 
-    function clearShowcaseWinAnim() {
-      gameShowcaseRow.querySelectorAll('.showcase-cell, .showcase-mult-box').forEach((box) => {
-        box.classList.remove('win-glow', 'winning');
-        box.style.animationDelay = '';
-      });
-    }
-    function triggerShowcaseWinAnim() {
-      gameShowcaseRow.querySelectorAll('.showcase-cell, .showcase-mult-box').forEach((box, i) => {
-        box.classList.remove('winning');
-        void box.offsetWidth;
-        box.style.animationDelay = `${(i * 0.14).toFixed(2)}s`;
-        box.classList.add('win-glow', 'winning');
-      });
-    }
-    function clearWinningHighlights() {
-      clearShowcaseWinAnim();
-      [cells, modeACells, modeAMultCells].forEach((arr) => arr.forEach((el) => {
-        if (!el) return;
-        el.classList.remove('winning', 'win-glow', 'spinning');
-        el.style.animationDelay = '';
-      }));
-    }
+    function clearShowcaseWinAnim() { gameShowcaseRow.querySelectorAll('.showcase-cell, .showcase-mult-box').forEach((box) => { box.classList.remove('win-glow', 'winning'); box.style.animationDelay = ''; }); }
+    function triggerShowcaseWinAnim() { gameShowcaseRow.querySelectorAll('.showcase-cell, .showcase-mult-box').forEach((box, i) => { box.classList.remove('winning'); void box.offsetWidth; box.style.animationDelay = `${(i * 0.14).toFixed(2)}s`; box.classList.add('win-glow', 'winning'); }); }
+    function clearWinningHighlights() { clearShowcaseWinAnim(); [cells, modeACells, modeAMultCells].forEach((arr) => arr.forEach((el) => { if (!el) return; el.classList.remove('winning', 'win-glow', 'spinning'); el.style.animationDelay = ''; })); }
     function applyShowcaseStyleWinAnim(winningIndices, winningMultIndices = []) {
-      let step = 0;
-      const mode = getCurrentRoomMode();
-      const targetCells = mode === 'a' ? modeACells : cells;
-      winningIndices.forEach((idx) => {
-        const cell = targetCells[idx];
-        if (!cell) return;
-        cell.classList.remove('winning');
-        void cell.offsetWidth;
-        cell.style.animationDelay = `${(step++ * 0.14).toFixed(2)}s`;
-        cell.classList.add('win-glow', 'winning');
-      });
-      if (mode === 'a') {
-        winningMultIndices.forEach((mIdx) => {
-          const m = modeAMultCells[mIdx];
-          if (!m) return;
-          m.classList.remove('winning');
-          void m.offsetWidth;
-          m.style.animationDelay = `${(step++ * 0.14).toFixed(2)}s`;
-          m.classList.add('win-glow', 'winning');
-        });
-      }
+      let step = 0; const mode = getCurrentRoomMode(); const targetCells = mode === 'a' ? modeACells : cells;
+      winningIndices.forEach((idx) => { const cell = targetCells[idx]; if (!cell) return; cell.classList.remove('winning'); void cell.offsetWidth; cell.style.animationDelay = `${(step++ * 0.14).toFixed(2)}s`; cell.classList.add('win-glow', 'winning'); });
+      if (mode === 'a') winningMultIndices.forEach((mIdx) => { const m = modeAMultCells[mIdx]; if (!m) return; m.classList.remove('winning'); void m.offsetWidth; m.style.animationDelay = `${(step++ * 0.14).toFixed(2)}s`; m.classList.add('win-glow', 'winning'); });
       triggerShowcaseWinAnim();
     }
 
-    function applySharedBg(el) {
+    function applyCellBg(el) {
       if (!el) return;
-      const bgPath = imageSrc(SHARED_BG_FILE);
-      if (hasSharedBg === false) { el.style.backgroundImage = 'none'; return; }
-      el.style.backgroundImage = `url("${bgPath}")`;
-      if (hasSharedBg === null) {
-        const probe = new Image();
-        probe.onload = () => { hasSharedBg = true; };
-        probe.onerror = () => {
-          hasSharedBg = false;
-          document.querySelectorAll('.slot-tile, .showcase-cell, .showcase-mult-box').forEach((n) => { n.style.backgroundImage = 'none'; });
-        };
-        probe.src = bgPath;
+      const bgPath = withVersion(imageSrc(CELL_BG_FILE), getRoomVersion(IMAGE_FOLDER));
+      if (hasCellBg === false) {
+        el.style.backgroundImage = 'none';
+        return;
       }
+      if (hasCellBg === true) {
+        el.style.backgroundImage = `url("${bgPath}")`;
+        return;
+      }
+      tryCandidatesSequentially(
+        [bgPath],
+        (u) => {
+          hasCellBg = true;
+          document.querySelectorAll('.slot-tile').forEach((n) => {
+            n.style.backgroundImage = `url("${u}")`;
+          });
+        },
+        () => {
+          hasCellBg = false;
+          document.querySelectorAll('.slot-tile').forEach((n) => {
+            n.style.backgroundImage = 'none';
+          });
+        }
+      );
     }
-
     function updateTopShowcaseImages() {
-      lobbyShowcaseRow.querySelectorAll('.showcase-joker, .showcase-special').forEach((img) => {
-        img.src = DEFAULT_GOLD_IMAGE; img.alt = 'Gold';
-        if (img.parentElement) img.parentElement.style.backgroundImage = 'none';
-      });
+      lobbyShowcaseRow.querySelectorAll('.showcase-joker, .showcase-special').forEach((img) => { applyImgWithDefault(img, 'gold.png'); if (img.parentElement) img.parentElement.style.backgroundImage = 'none'; });
       const wildPath = imageSrc(`${JOKER_SYMBOL_KEY}.png`);
-      gameShowcaseRow.querySelectorAll('.showcase-joker, .showcase-special').forEach((img) => {
-        img.src = wildPath; img.alt = 'Wild';
-        applySharedBg(img.parentElement);
-      });
+      gameShowcaseRow.querySelectorAll('.showcase-joker, .showcase-special').forEach((img) => { applyImgWithDefault(img, wildPath); if (img.parentElement) img.parentElement.style.backgroundImage = 'none'; });
     }
-
-    function setProgressUI(percent) {
-      const clamped = Math.max(0, Math.min(100, Math.round(percent)));
-      progressFill.style.width = `${clamped}%`;
-      progressPercent.textContent = `${clamped}%`;
-    }
+    function setProgressUI(percent) { const c = Math.max(0, Math.min(100, Math.round(percent))); progressFill.style.width = `${c}%`; progressPercent.textContent = `${c}%`; }
 
     function performLogoutCleanup() {
-      stopAutoSpin(); clearFreeSpinState(); queuedSavedFreeSpin = null;
-      stopRoomSound(); fadeOutAndHideWinGold(); closeSocketQuietly();
-      isLoggedIn = false; currentUsername = ''; currentPassword = '';
-      updateScoreDisplay(0); clearWinningHighlights(); updateTopShowcaseImages();
-      fillSavedCredentialsIntoInputs();
-      gameContainer.style.display = 'none'; lobbyContainer.style.display = 'flex';
+      stopAutoSpin(); clearFreeSpinState(); queuedSavedFreeSpin = null; stopRoomSound(); fadeOutAndHideWinGold(); closeSocketQuietly();
+      isLoggedIn = false; currentUsername = ''; currentPassword = ''; updateScoreDisplay(0); clearWinningHighlights(); updateTopShowcaseImages();
+      fillSavedCredentialsIntoInputs(); gameContainer.style.display = 'none'; lobbyContainer.style.display = 'flex';
       syncLayoutMode(); renderUserSlot(); syncSpinLockWithModalBoxes();
     }
-
     function renderUserSlot() {
       if (!isLoggedIn) {
         userLeftArea.innerHTML = '<span>User:</span>';
-        userSlotArea.innerHTML = '<button type="button" class="inline-login-btn" id="openLoginBtn">အကောင့်ဝင်ရန်</button>';
-        $('openLoginBtn').addEventListener('click', () => openLoginModalWithRemember(''));
+        userSlotArea.innerHTML = '<button type="button" class="img-action-btn" id="openLoginBtn" aria-label="Login"><img id="loginBtnImg" alt="Login"></button>';
+        applyImgWithDefault($('loginBtnImg'), COMMON_UI_IMAGES.loginBtn);
+        $('openLoginBtn').addEventListener('click', () => { openLoginModalWithRemember(''); });
       } else {
         userLeftArea.innerHTML = `<span>User:</span> <span class="user-name-text" id="displayUsername">${currentUsername}</span>`;
-        userSlotArea.innerHTML = '<button type="button" class="logout-mini-btn" id="logoutMiniBtn">အကောင့်ထွက်ရန်</button>';
+        userSlotArea.innerHTML = '<button type="button" class="img-action-btn" id="logoutMiniBtn" aria-label="Logout"><img id="logoutBtnImg" alt="Logout"></button>';
+        applyImgWithDefault($('logoutBtnImg'), COMMON_UI_IMAGES.logoutBtn);
         $('logoutMiniBtn').addEventListener('click', () => { if (!isSpinning && !isLoadingRoom) performLogoutCleanup(); });
       }
+      applyBgWithDefault(userBannerEl, COMMON_UI_IMAGES.userBg);
     }
 
     window.addEventListener('DOMContentLoaded', () => {
       try { sessionStorage.clear(); } catch (_) {}
-      if (headerGoldImg) headerGoldImg.src = DEFAULT_GOLD_IMAGE;
-      initFallingGoldBackground();
-      fillSavedCredentialsIntoInputs();
-      updateScoreDisplay(0);
+      applyCommonUIImages(); applyBoardBg('b'); initFallingGoldBackground(); fillSavedCredentialsIntoInputs(); updateScoreDisplay(0);
       [loginOverlay, freeSpinOverlay, winOverlay, ruleOverlay, loaderOverlay, autoSpinOverlay].forEach(hideOverlay);
       lobbyContainer.style.display = 'flex'; gameContainer.style.display = 'none';
-      syncLayoutMode(); updateTopShowcaseImages(); renderRuleModalRows();
-      renderUserSlot(); renderRooms(); syncSpinLockWithModalBoxes();
+      syncLayoutMode(); updateTopShowcaseImages(); renderRuleModalRows(); renderUserSlot(); renderRooms(); syncSpinLockWithModalBoxes();
     });
 
     closeLoginBtn.addEventListener('click', () => { pendingRoom = null; updateTopShowcaseImages(); hideOverlay(loginOverlay); });
-
     winOkBtn.addEventListener('click', () => {
       fadeOutAndHideWinGold(); pendingWinBoxLock = false; hideOverlay(winOverlay);
-      if (pendingEndFreeSpinTotalWin !== null) {
-        const total = pendingEndFreeSpinTotalWin; pendingEndFreeSpinTotalWin = null;
-        showFreeSpinTotalWinBoxAfterDelay(total, { forceTotalWinBox: true });
-        return;
-      }
+      if (pendingEndFreeSpinTotalWin !== null) { const total = pendingEndFreeSpinTotalWin; pendingEndFreeSpinTotalWin = null; showFreeSpinTotalWinBoxAfterDelay(total, { forceTotalWinBox: true }); return; }
       if (freeSpinsLeft > 0 && !isSpinning) scheduleNextFreeSpinIfNeeded();
-      else {
-        minusBtn.disabled = plusBtn.disabled = betInput.disabled = false;
-        scheduleNextAutoSpinIfNeeded();
-      }
+      else { minusBtn.disabled = plusBtn.disabled = betInput.disabled = false; scheduleNextAutoSpinIfNeeded(); }
     });
-
     openRuleBtn.addEventListener('click', () => { renderRuleModalRows(); showOverlay(ruleOverlay, 'flex'); });
     ruleOkBtn.addEventListener('click', () => hideOverlay(ruleOverlay));
 
     function showSavedFreeSpinBoxInRoom(count, bet) {
-      if (!count || count <= 0) return;
-      if (bet > 0) { activeBetAmount = bet; betInput.value = bet; }
-      pendingFreeSpinCount = count; freeSpinTotalWin = 0; pendingEndFreeSpinTotalWin = null;
-      isFreeSpinMode = pendingWinBoxLock = true;
-      minusBtn.disabled = plusBtn.disabled = betInput.disabled = true;
-      freeSpinDesc.textContent = `${count} free spin`;
-      showOverlay(freeSpinOverlay, 'flex');
+      if (!count || count <= 0) return; if (bet > 0) { activeBetAmount = bet; betInput.value = bet; }
+      pendingFreeSpinCount = count; freeSpinTotalWin = 0; pendingEndFreeSpinTotalWin = null; isFreeSpinMode = pendingWinBoxLock = true;
+      minusBtn.disabled = plusBtn.disabled = betInput.disabled = true; freeSpinDesc.textContent = `${count} free spin`; showOverlay(freeSpinOverlay, 'flex');
     }
 
     async function enterRoom(roomTitle) {
-      if (isLoadingRoom) return;
-      stopAutoSpin(); clearFreeSpinState(); clearWinningHighlights();
-      currentRoomTitle = roomTitle;
-      const mode = getCurrentRoomMode();
-      applyRoomFolders(mode);
-
-      isLoadingRoom = true;
-      loaderRoomTitle.textContent = getRoomDisplayName(roomTitle);
-      setProgressUI(5);
-      showOverlay(loaderOverlay, 'flex');
+      if (isLoadingRoom) return; stopAutoSpin(); clearFreeSpinState(); clearWinningHighlights(); currentRoomTitle = roomTitle;
+      const mode = getCurrentRoomMode(); isLoadingRoom = true; loaderRoomTitle.textContent = getRoomDisplayName(roomTitle);
+      setProgressUI(5); showOverlay(loaderOverlay, 'flex');
       await preloadRoomAssets(mode, (pct) => setProgressUI(Math.max(10, pct)));
-      setProgressUI(100);
-      await new Promise((r) => setTimeout(r, 120));
-      hideOverlay(loaderOverlay);
-      isLoadingRoom = false;
-
-      updateTopShowcaseImages(); renderRuleModalRows();
-      roomTitleEl.textContent = getRoomDisplayName(roomTitle);
-      syncRoomBoardVisibility(); clearWinningHighlights();
-      gamePlayScrollArea.scrollTop = 0;
-      lobbyContainer.style.display = 'none'; gameContainer.style.display = 'flex';
-      syncLayoutMode(); updateSpinButtonUI();
-      messageEl.className = 'message';
-      messageEl.innerHTML = '<span>💡</span> ကံစမ်းရန် SPIN ကိုနှိပ်ပါ!';
-      loadInitialBoardImages(); loadInitialBoardAImages();
-
-      if (mode === 'b' && queuedSavedFreeSpin) {
-        const saved = queuedSavedFreeSpin; queuedSavedFreeSpin = null;
-        showSavedFreeSpinBoxInRoom(saved.count, saved.bet);
-      }
+      applyRoomFolders(mode);
+      setProgressUI(100); await new Promise((r) => setTimeout(r, 120)); hideOverlay(loaderOverlay); isLoadingRoom = false;
+      updateTopShowcaseImages(); renderRuleModalRows(); syncRoomBoardVisibility(); clearWinningHighlights(); gamePlayScrollArea.scrollTop = 0;
+      lobbyContainer.style.display = 'none'; gameContainer.style.display = 'flex'; syncLayoutMode(); updateSpinButtonUI();
+      setStatusMessage(''); loadInitialBoardImages(); loadInitialBoardAImages();
+      if (mode === 'b' && queuedSavedFreeSpin) { const saved = queuedSavedFreeSpin; queuedSavedFreeSpin = null; showSavedFreeSpinBoxInRoom(saved.count, saved.bet); }
     }
 
     backLobbyBtn.addEventListener('click', () => {
       if (isSpinning || isLoadingRoom || pendingWinBoxLock) return;
-      stopAutoSpin(); clearFreeSpinState(); stopRoomSound(); fadeOutAndHideWinGold();
-      clearWinningHighlights(); updateTopShowcaseImages(); renderRuleModalRows();
-      gameContainer.style.display = 'none'; lobbyContainer.style.display = 'flex';
+      stopAutoSpin(); clearFreeSpinState(); stopRoomSound(); fadeOutAndHideWinGold(); clearWinningHighlights();
+      updateTopShowcaseImages(); renderRuleModalRows(); gameContainer.style.display = 'none'; lobbyContainer.style.display = 'flex';
       syncLayoutMode(); syncSpinLockWithModalBoxes();
     });
-
     alertOkBtn.addEventListener('click', () => {
-      stopAutoSpin(); clearFreeSpinState(); queuedSavedFreeSpin = null;
-      hideOverlay(alertOverlay); isLoggedIn = false; currentUsername = '';
-      updateScoreDisplay(0); renderUserSlot();
-      gameContainer.style.display = 'none'; lobbyContainer.style.display = 'flex';
-      syncLayoutMode(); openLoginModalWithRemember('⚠️ ဆက်သွယ်မှု ပြတ်တောက်သွားပါသည်။');
-      resetGameState();
+      stopAutoSpin(); clearFreeSpinState(); queuedSavedFreeSpin = null; hideOverlay(alertOverlay); isLoggedIn = false; currentUsername = '';
+      updateScoreDisplay(0); renderUserSlot(); gameContainer.style.display = 'none'; lobbyContainer.style.display = 'flex';
+      syncLayoutMode(); openLoginModalWithRemember('⚠️ ဆက်သွယ်မှု ပြတ်တောက်သွားပါသည်။'); resetGameState();
     });
 
     function resetGameState() {
-      stopAutoSpin(); clearFreeSpinState(); stopRoomSound(); fadeOutAndHideWinGold();
-      clearReelStopTimers(); setAllReelsSpinning(false);
-      isSpinning = pendingWinBoxLock = false;
-      minusBtn.disabled = plusBtn.disabled = betInput.disabled = false;
-      clearInterval(spinInterval); clearInterval(multSpinInterval); clearTimeout(spinTimeout);
-      spinInterval = multSpinInterval = spinTimeout = null;
+      stopAutoSpin(); clearFreeSpinState(); stopRoomSound(); fadeOutAndHideWinGold(); clearReelStopTimers(); setAllReelsSpinning(false);
+      isSpinning = pendingWinBoxLock = false; minusBtn.disabled = plusBtn.disabled = betInput.disabled = false;
+      clearInterval(spinInterval); clearInterval(multSpinInterval); clearTimeout(spinTimeout); spinInterval = multSpinInterval = spinTimeout = null;
       clearWinningHighlights(); updateSpinButtonUI();
     }
-
-    function setLoginLoading(isLoading) {
-      btnText.textContent = isLoading ? 'Connecting...' : 'အကောင့်ဝင်ရန်';
-      btnSpinner.style.display = isLoading ? 'block' : 'none';
-      loginBtn.disabled = usernameInput.disabled = passwordInput.disabled = isLoading;
-    }
-
-    function startBgCountdown() {
-      secondsLeft = 10;
-      clearInterval(countdownTimer);
-      countdownTimer = setInterval(() => { if (--secondsLeft <= 0) { clearInterval(countdownTimer); closeSocketQuietly(); } }, 1000);
-    }
+    function setLoginLoading(isLoading) { btnText.textContent = isLoading ? 'Connecting...' : 'အကောင့်ဝင်ရန်'; btnSpinner.style.display = isLoading ? 'block' : 'none'; loginBtn.disabled = usernameInput.disabled = passwordInput.disabled = isLoading; }
+    function startBgCountdown() { secondsLeft = 10; clearInterval(countdownTimer); countdownTimer = setInterval(() => { if (--secondsLeft <= 0) { clearInterval(countdownTimer); closeSocketQuietly(); } }, 1000); }
 
     loginBtn.addEventListener('click', () => {
       const username = usernameInput.value.trim(), password = passwordInput.value.trim();
       if (!username || !password) { loginError.textContent = '⚠️ Username နှင့် Password ဖြည့်စွက်ပေးပါ!'; return; }
-      saveCredentials(username, password);
-      loginError.textContent = '';
-      setLoginLoading(true);
-      startBgCountdown();
-      suppressCloseAlert = false;
-
+      saveCredentials(username, password); loginError.textContent = ''; setLoginLoading(true); startBgCountdown(); suppressCloseAlert = false;
       try {
         socket = new WebSocket(WS_ENDPOINT);
         socket.onopen = () => { currentUsername = username; currentPassword = password; socket.send(`login_${username}@${password}_0`); };
         socket.onmessage = async (event) => {
-          clearInterval(countdownTimer);
-          const response = String(event.data || '').trim();
-          if (response === 'login_wrong') {
-            loginError.textContent = '⚠️ Username သို့မဟုတ် Password မှားယွင်းနေပါသည်။';
-            setLoginLoading(false); closeSocketQuietly();
-          } else if (response.startsWith('login_')) {
-            const parts = response.split('_');
-            let finalUser = currentUsername, resumedFree = null;
+          clearInterval(countdownTimer); const response = String(event.data || '').trim();
+          if (response === 'login_wrong') { loginError.textContent = '⚠️ Username သို့မဟုတ် Password မှားယွင်းနေပါသည်။'; setLoginLoading(false); closeSocketQuietly(); }
+          else if (response.startsWith('login_')) {
+            const parts = response.split('_'); let finalUser = currentUsername, resumedFree = null;
             if (parts.length >= 3) { finalUser = parts[1] || currentUsername; updateScoreDisplay(parseInt(parts[2], 10)); }
             if (parts.length >= 4 && parts[3] !== 'N') resumedFree = parseFreeSpinToken(parts[3]);
-            currentUsername = finalUser; saveCredentials(finalUser, currentPassword);
-            isLoggedIn = true; setLoginLoading(false); hideOverlay(loginOverlay); renderUserSlot();
+            currentUsername = finalUser; saveCredentials(finalUser, currentPassword); isLoggedIn = true; setLoginLoading(false); hideOverlay(loginOverlay); renderUserSlot();
             if (resumedFree) queuedSavedFreeSpin = resumedFree;
             if (pendingRoom) { const target = pendingRoom; pendingRoom = null; await enterRoom(target.label); }
-            else if (gameContainer.style.display !== 'none' && queuedSavedFreeSpin && getCurrentRoomMode() === 'b') {
-              const saved = queuedSavedFreeSpin; queuedSavedFreeSpin = null;
-              showSavedFreeSpinBoxInRoom(saved.count, saved.bet);
-            }
-          } else if (/^(f?spin)(_[ab])?_/.test(response)) {
-            handleServerSpinResponse(response);
-          }
+            else if (gameContainer.style.display !== 'none' && queuedSavedFreeSpin && getCurrentRoomMode() === 'b') { const saved = queuedSavedFreeSpin; queuedSavedFreeSpin = null; showSavedFreeSpinBoxInRoom(saved.count, saved.bet); }
+          } else if (/^(f?spin)(_[ab])?_/.test(response)) handleServerSpinResponse(response);
         };
-        socket.onerror = () => {
-          clearInterval(countdownTimer);
-          if (isLoggedIn && !suppressCloseAlert) { alertMessage.textContent = '⚠️ Server နှင့် ချိတ်ဆက်မှု ပြတ်တောက်သွားပါသည်!'; showOverlay(alertOverlay, 'flex'); }
-          else if (!isLoggedIn) { loginError.textContent = '⚠️ Server သို့ ချိတ်ဆက်၍ မရပါ!'; setLoginLoading(false); }
-        };
-        socket.onclose = () => {
-          clearInterval(countdownTimer);
-          if (suppressCloseAlert) { suppressCloseAlert = false; return; }
-          if (isLoggedIn) { alertMessage.textContent = '⚠️ Server Disconnect ဖြစ်သွားပါသည်!'; showOverlay(alertOverlay, 'flex'); }
-        };
-      } catch (_) {
-        clearInterval(countdownTimer);
-        loginError.textContent = '⚠️ Connection Error ဖြစ်ပေါ်နေပါသည်။';
-        setLoginLoading(false);
-      }
+        socket.onerror = () => { clearInterval(countdownTimer); if (isLoggedIn && !suppressCloseAlert) { alertMessage.textContent = '⚠️ Server နှင့် ချိတ်ဆက်မှု ပြတ်တောက်သွားပါသည်!'; showOverlay(alertOverlay, 'flex'); } else if (!isLoggedIn) { loginError.textContent = '⚠️ Server သို့ ချိတ်ဆက်၍ မရပါ!'; setLoginLoading(false); } };
+        socket.onclose = () => { clearInterval(countdownTimer); if (suppressCloseAlert) { suppressCloseAlert = false; return; } if (isLoggedIn) { alertMessage.textContent = '⚠️ Server Disconnect ဖြစ်သွားပါသည်!'; showOverlay(alertOverlay, 'flex'); } };
+      } catch (_) { clearInterval(countdownTimer); loginError.textContent = '⚠️ Connection Error ဖြစ်ပေါ်နေပါသည်။'; setLoginLoading(false); }
     });
 
     function renderSymbol(cell, key, { forceFreeSpinArt = false } = {}) {
-      if (!cell) return '2';
-      const normalizedKey = SLOT_SYMBOL_FILES[key] ? key : '2';
-      const fileName = (normalizedKey === JOKER_SYMBOL_KEY && (forceFreeSpinArt || isInFreeSpinDisplayMode())) ? 'w2.png' : SLOT_SYMBOL_FILES[normalizedKey];
-      cell.innerHTML = `<img src="${imageSrc(fileName)}" alt="${normalizedKey}">`;
-      applySharedBg(cell);
-      return normalizedKey;
+      if (!cell) return '2'; const k = SLOT_SYMBOL_FILES[key] ? key : '2';
+      setCellImageWithFallback(cell, (k === JOKER_SYMBOL_KEY && (forceFreeSpinArt || isInFreeSpinDisplayMode())) ? 'w2.png' : SLOT_SYMBOL_FILES[k]);
+      return k;
     }
-
     const checkDecimal = (val) => val.includes('.') || val.includes(',');
 
-    minusBtn.addEventListener('click', () => {
-      if (isSpinning || autoSpinRemaining > 0 || freeSpinsLeft > 0 || isSpinBlockedByBox()) return;
-      const cur = parseInt(betInput.value, 10) || 100;
-      let idx = BET_STEPS.length - 1;
-      while (idx >= 0 && BET_STEPS[idx] >= cur) idx--;
-      betInput.value = BET_STEPS[Math.max(0, idx)];
-    });
-    plusBtn.addEventListener('click', () => {
-      if (isSpinning || autoSpinRemaining > 0 || freeSpinsLeft > 0 || isSpinBlockedByBox()) return;
-      const cur = parseInt(betInput.value, 10) || 100;
-      let idx = 0;
-      while (idx < BET_STEPS.length && BET_STEPS[idx] <= cur) idx++;
-      betInput.value = BET_STEPS[Math.min(BET_STEPS.length - 1, idx)];
-    });
+    minusBtn.addEventListener('click', () => { if (isSpinning || autoSpinRemaining > 0 || freeSpinsLeft > 0 || isSpinBlockedByBox()) return; const cur = parseInt(betInput.value, 10) || 100; let idx = BET_STEPS.length - 1; while (idx >= 0 && BET_STEPS[idx] >= cur) idx--; betInput.value = BET_STEPS[Math.max(0, idx)]; });
+    plusBtn.addEventListener('click', () => { if (isSpinning || autoSpinRemaining > 0 || freeSpinsLeft > 0 || isSpinBlockedByBox()) return; const cur = parseInt(betInput.value, 10) || 100; let idx = 0; while (idx < BET_STEPS.length && BET_STEPS[idx] <= cur) idx++; betInput.value = BET_STEPS[Math.min(BET_STEPS.length - 1, idx)]; });
 
-    function setAllReelsSpinning(active) {
-      REEL_COLUMNS_3X4.forEach((col, r) => {
-        reelSpinningFlags[r] = active;
-        col.forEach((idx) => cells[idx]?.classList.toggle('spinning', active));
-      });
-    }
+    function setAllReelsSpinning(active) { REEL_COLUMNS_3X4.forEach((col, r) => { reelSpinningFlags[r] = active; col.forEach((idx) => cells[idx]?.classList.toggle('spinning', active)); }); }
     function stopSingleReel(reelIdx, gridString, finalGridState, { forceFreeSpinArt = false } = {}) {
       reelSpinningFlags[reelIdx] = false;
-      (REEL_COLUMNS_3X4[reelIdx] || []).forEach((idx) => {
-        const cell = cells[idx];
-        if (!cell) return;
-        cell.classList.remove('spinning');
-        finalGridState[idx] = renderSymbol(cell, gridString.charAt(idx), { forceFreeSpinArt });
-      });
+      (REEL_COLUMNS_3X4[reelIdx] || []).forEach((idx) => { const cell = cells[idx]; if (!cell) return; cell.classList.remove('spinning'); finalGridState[idx] = renderSymbol(cell, gridString.charAt(idx), { forceFreeSpinArt }); });
     }
 
     function checkWin(gridState) {
-      let winningLines = 0;
-      const winningIndices = new Set();
+      let winningLines = 0; const winningIndices = new Set();
       for (const sym of [...REGULAR_SYMBOL_KEYS, JOKER_SYMBOL_KEY]) {
         const matchedPerCol = REEL_COLUMNS_3X4.map((col) => col.filter((idx) => sym === JOKER_SYMBOL_KEY ? gridState[idx] === JOKER_SYMBOL_KEY : gridState[idx] === sym || gridState[idx] === JOKER_SYMBOL_KEY));
-        let streak = 0;
-        while (streak < matchedPerCol.length && matchedPerCol[streak].length > 0) streak++;
-        if (streak >= 3) {
-          let ways = 1;
-          for (let c = 0; c < streak; c++) { ways *= matchedPerCol[c].length; matchedPerCol[c].forEach((idx) => winningIndices.add(idx)); }
-          winningLines += ways;
-        }
+        let streak = 0; while (streak < matchedPerCol.length && matchedPerCol[streak].length > 0) streak++;
+        if (streak >= 3) { let ways = 1; for (let c = 0; c < streak; c++) { ways *= matchedPerCol[c].length; matchedPerCol[c].forEach((idx) => winningIndices.add(idx)); } winningLines += ways; }
       }
       const scatterIndices = gridState.map((v, i) => (v === SPECIAL_SYMBOL_KEY ? i : -1)).filter((i) => i >= 0);
       const freeSpinAward = scatterIndices.length >= 4 ? 10 : (scatterIndices.length === 3 ? 5 : 0);
@@ -1272,89 +1268,54 @@
     }
 
     function checkWinModeA(gridState, rowMults = [1, 1, 1]) {
-      let winningLines = 0, hasPureWLine = false, expectedPayout = 0;
-      const winningIndices = new Set(), winningMultIndices = new Set();
-      const lines = [
-        { cells: [0, 1, 2], mult: 0 }, { cells: [3, 4, 5], mult: 1 }, { cells: [6, 7, 8], mult: 2 },
-        { cells: [0, 4, 8], mult: 2 }, { cells: [2, 4, 6], mult: 0 }
-      ];
+      let winningLines = 0, hasPureWLine = false, expectedPayout = 0; const winningIndices = new Set(), winningMultIndices = new Set();
+      const lines = [{ cells: [0, 1, 2], mult: 0 }, { cells: [3, 4, 5], mult: 1 }, { cells: [6, 7, 8], mult: 2 }, { cells: [0, 4, 8], mult: 2 }, { cells: [2, 4, 6], mult: 0 }];
       for (const line of lines) {
-        const [a, b, c] = line.cells;
-        const lineKeys = [gridState[a], gridState[b], gridState[c]];
+        const [a, b, c] = line.cells; const lineKeys = [gridState[a], gridState[b], gridState[c]];
         const nonJoker = lineKeys.filter((k) => k !== JOKER_SYMBOL_KEY);
         const matchedKey = nonJoker.length === 0 ? JOKER_SYMBOL_KEY : (nonJoker.every((k) => k === nonJoker[0]) ? nonJoker[0] : null);
         if (matchedKey) {
-          winningLines++;
-          if (lineKeys.every((k) => k === JOKER_SYMBOL_KEY)) hasPureWLine = true;
-          winningIndices.add(a); winningIndices.add(b); winningIndices.add(c);
-          winningMultIndices.add(line.mult);
+          winningLines++; if (lineKeys.every((k) => k === JOKER_SYMBOL_KEY)) hasPureWLine = true;
+          winningIndices.add(a); winningIndices.add(b); winningIndices.add(c); winningMultIndices.add(line.mult);
           expectedPayout += Math.round(activeBetAmount * (ROOM_A_PAYOUT_RATES[matchedKey] || 0.1) * (rowMults[line.mult] || 1));
         }
       }
       return { winningLines, hasPureWLine, expectedPayout, winningIndices: Array.from(winningIndices), winningMultIndices: Array.from(winningMultIndices) };
     }
 
-    function clearFreeSpinState() {
-      pendingFreeSpinCount = freeSpinsLeft = freeSpinTotalWin = 0;
-      pendingEndFreeSpinTotalWin = null; isFreeSpinMode = pendingWinBoxLock = false;
-      clearTimeout(freeSpinNextTimer); freeSpinNextTimer = null;
-      clearBoxDelayTimer(); hideOverlay(freeSpinOverlay); updateSpinButtonUI();
-    }
-
-    function openFreeSpinAwardBox(freeSpinAward) {
-      stopAutoSpin(); pendingFreeSpinCount = freeSpinAward; freeSpinTotalWin = 0; pendingEndFreeSpinTotalWin = null;
-      minusBtn.disabled = plusBtn.disabled = betInput.disabled = true;
-      scheduleBoxAfterSpinStops(() => { freeSpinDesc.textContent = `${freeSpinAward} free spin`; showOverlay(freeSpinOverlay, 'flex'); });
-    }
+    function clearFreeSpinState() { pendingFreeSpinCount = freeSpinsLeft = freeSpinTotalWin = 0; pendingEndFreeSpinTotalWin = null; isFreeSpinMode = pendingWinBoxLock = false; clearTimeout(freeSpinNextTimer); freeSpinNextTimer = null; clearBoxDelayTimer(); hideOverlay(freeSpinOverlay); updateSpinButtonUI(); }
+    function openFreeSpinAwardBox(freeSpinAward) { stopAutoSpin(); pendingFreeSpinCount = freeSpinAward; freeSpinTotalWin = 0; pendingEndFreeSpinTotalWin = null; minusBtn.disabled = plusBtn.disabled = betInput.disabled = true; scheduleBoxAfterSpinStops(() => { freeSpinDesc.textContent = `${freeSpinAward} free spin`; showOverlay(freeSpinOverlay, 'flex'); }); }
 
     freeSpinOkBtn.addEventListener('click', () => {
       fadeOutAndHideWinGold(); pendingWinBoxLock = false;
       if (!pendingFreeSpinCount) { hideOverlay(freeSpinOverlay); return; }
-      if (!socket || socket.readyState !== WebSocket.OPEN) {
-        hideOverlay(freeSpinOverlay); alertMessage.textContent = '⚠️ Server သို့ ချိတ်ဆက်မထားပါ!'; showOverlay(alertOverlay, 'flex'); return;
-      }
-      const awarded = pendingFreeSpinCount;
-      pendingFreeSpinCount = freeSpinTotalWin = 0; pendingEndFreeSpinTotalWin = null;
-      hideOverlay(freeSpinOverlay);
+      if (!socket || socket.readyState !== WebSocket.OPEN) { hideOverlay(freeSpinOverlay); alertMessage.textContent = '⚠️ Server သို့ ချိတ်ဆက်မထားပါ!'; showOverlay(alertOverlay, 'flex'); return; }
+      const awarded = pendingFreeSpinCount; pendingFreeSpinCount = freeSpinTotalWin = 0; pendingEndFreeSpinTotalWin = null; hideOverlay(freeSpinOverlay);
       freeSpinsLeft += awarded; isFreeSpinMode = true; updateSpinButtonUI();
-      messageEl.className = 'message win'; messageEl.innerHTML = `🎁 Free Spin စတင်ပါပြီ (${freeSpinsLeft} ခါ)...`;
-      const mode = getCurrentRoomMode();
-      socket.send(`spin_${mode}_${currentUsername}@${currentPassword}_free`);
+      socket.send(`spin_${getCurrentRoomMode()}_${currentUsername}@${currentPassword}_free`);
       executeSpinRound({ isFreeRound: true, skipServerSend: true });
     });
 
     function showFreeSpinTotalWinBoxAfterDelay(totalWinAmount, { forceTotalWinBox = false } = {}) {
       const isBigWin = !forceTotalWinBox && totalWinAmount >= activeBetAmount * 5;
-      scheduleBoxAfterSpinStops(() => {
-        winTitleEl.textContent = isBigWin ? 'BIG WIN' : 'TOTAL WIN';
-        winAmountText.textContent = `${totalWinAmount} ပေါက်ပါသည်`;
-        showOverlay(winOverlay, 'flex');
-      });
+      scheduleBoxAfterSpinStops(() => { winTitleEl.textContent = isBigWin ? 'BIG WIN' : 'TOTAL WIN'; winAmountText.textContent = `+${totalWinAmount} ပေါက်ပါသည်`; showOverlay(winOverlay, 'flex'); });
     }
     function triggerBigWinPopup(winAmount, { isFreeRoundWin = false, titleText = 'BIG WIN' } = {}) {
-      stopAutoSpin();
-      if (!isFreeRoundWin) minusBtn.disabled = plusBtn.disabled = betInput.disabled = false;
-      scheduleBoxAfterSpinStops(() => {
-        winTitleEl.textContent = titleText;
-        winAmountText.textContent = `${winAmount} ပေါက်ပါသည်`;
-        showOverlay(winOverlay, 'flex');
-      });
+      stopAutoSpin(); if (!isFreeRoundWin) minusBtn.disabled = plusBtn.disabled = betInput.disabled = false;
+      scheduleBoxAfterSpinStops(() => { winTitleEl.textContent = titleText; winAmountText.textContent = `+${winAmount} ပေါက်ပါသည်`; showOverlay(winOverlay, 'flex'); });
     }
-
     function updateSpinButtonUI() {
       const blockedByBox = isSpinBlockedByBox();
-      if (freeSpinsLeft > 0) { spinBtn.textContent = `FREE (${freeSpinsLeft})`; spinBtn.classList.add('auto-active'); spinBtn.disabled = true; }
-      else if (autoSpinRemaining > 0) { spinBtn.textContent = `STOP (${autoSpinRemaining})`; spinBtn.classList.add('auto-active'); spinBtn.disabled = isSpinning || blockedByBox; }
-      else { spinBtn.textContent = 'SPIN'; spinBtn.classList.remove('auto-active'); spinBtn.disabled = isSpinning || blockedByBox; }
+      if (freeSpinsLeft > 0) { spinBtn.classList.add('auto-active'); spinBtn.disabled = true; }
+      else if (autoSpinRemaining > 0) { spinBtn.classList.add('auto-active'); spinBtn.disabled = isSpinning || blockedByBox; }
+      else { spinBtn.classList.remove('auto-active'); spinBtn.disabled = isSpinning || blockedByBox; }
     }
-
     function stopAutoSpin() { autoSpinRemaining = 0; clearTimeout(autoSpinNextTimer); autoSpinNextTimer = null; updateSpinButtonUI(); }
-
     function validateBetBeforeSpin() {
       const rawVal = betInput.value.trim();
-      if (!rawVal || checkDecimal(rawVal)) { messageEl.className = 'message error'; messageEl.innerHTML = '⚠️ ဒသမဂဏန်း ထည့်၍မရပါ!'; return null; }
+      if (!rawVal || checkDecimal(rawVal)) { setStatusMessage('⚠️ လောင်းကြေး မှန်ကန်စွာ ထည့်ပါ!', 'error', autoSpinRemaining); return null; }
       const betAmt = parseInt(rawVal, 10);
-      if (isNaN(betAmt) || betAmt < 100 || betAmt > score) { messageEl.className = 'message error'; messageEl.innerHTML = '⚠️ လောင်းကြေး ပမာဏမမှန်ကန်ပါ!'; return null; }
+      if (isNaN(betAmt) || betAmt < 100 || betAmt > score) { setStatusMessage('⚠️ လက်ကျန်ငွေ မလုံလောက်ပါ!', 'error', autoSpinRemaining); return null; }
       if (!socket || socket.readyState !== WebSocket.OPEN) { alertMessage.textContent = '⚠️ Server သို့ ချိတ်ဆက်မထားပါ!'; showOverlay(alertOverlay, 'flex'); return null; }
       return betAmt;
     }
@@ -1362,56 +1323,30 @@
     function executeSpinRound({ isFreeRound = false, skipServerSend = false } = {}) {
       if (isSpinning || isSpinBlockedByBox()) return;
       const mode = getCurrentRoomMode();
-      if (!isFreeRound) {
-        const validBet = validateBetBeforeSpin();
-        if (!validBet) { stopAutoSpin(); return; }
-        activeBetAmount = validBet; isFreeSpinMode = false; freeSpinTotalWin = 0; pendingEndFreeSpinTotalWin = null;
-      } else isFreeSpinMode = true;
+      if (!isFreeRound) { const validBet = validateBetBeforeSpin(); if (!validBet) { stopAutoSpin(); return; } activeBetAmount = validBet; isFreeSpinMode = false; freeSpinTotalWin = 0; pendingEndFreeSpinTotalWin = null; }
+      else isFreeSpinMode = true;
 
-      previousScore = score; isSpinning = true;
-      minusBtn.disabled = plusBtn.disabled = betInput.disabled = true;
-      updateSpinButtonUI(); clearWinningHighlights(); fadeOutAndHideWinGold(); clearReelStopTimers();
-      clearInterval(multSpinInterval); multSpinInterval = null;
+      previousScore = score; isSpinning = true; minusBtn.disabled = plusBtn.disabled = betInput.disabled = true;
+      updateSpinButtonUI(); clearWinningHighlights(); fadeOutAndHideWinGold(); clearReelStopTimers(); clearInterval(multSpinInterval); multSpinInterval = null;
+      setStatusMessage(isFreeRound ? `Free Spin ကျန် ${freeSpinsLeft}` : 'လှည့်နေသည်...', '', autoSpinRemaining);
 
       if (mode === 'a') {
-        messageEl.className = 'message';
-        messageEl.textContent = autoSpinRemaining > 0 ? `Auto Spin လှည့်နေသည် (ကျန် ${autoSpinRemaining})...` : 'လှည့်နေသည်...';
-        socket.send(`spin_a_${currentUsername}@${currentPassword}_${activeBetAmount}`);
-        playRoomSound('spin.mp3');
+        if (!skipServerSend) socket.send(`spin_a_${currentUsername}@${currentPassword}_${activeBetAmount}`);
+        playRoomSound('spin.mp3', { loop: true });
         const symKeys = Object.keys(ROOM_A_SYMBOL_FILES), multKeys = Object.keys(ROOM_A_MULTIPLIER_MAP);
-        modeACells.forEach((c) => c?.classList.add('spinning'));
-        modeAMultCells.forEach((m) => m?.classList.add('spinning'));
-        spinInterval = setInterval(() => {
-          modeACells.forEach((c) => c && renderModeASymbol(c, pickRandom(symKeys)));
-          modeAMultCells.forEach((m) => m && renderModeAMultiplier(m, ROOM_A_MULTIPLIER_MAP[pickRandom(multKeys)]));
-        }, 100);
+        modeACells.forEach((c) => c?.classList.add('spinning')); modeAMultCells.forEach((m) => m?.classList.add('spinning'));
+        spinInterval = setInterval(() => { modeACells.forEach((c) => c && renderModeASymbol(c, pickRandom(symKeys))); modeAMultCells.forEach((m) => m && renderModeAMultiplier(m, ROOM_A_MULTIPLIER_MAP[pickRandom(multKeys)])); }, 100);
       } else {
-        if (isFreeRound) {
-          messageEl.className = 'message win'; messageEl.textContent = `🎁 Free Spin လှည့်နေသည် (ကျန် ${freeSpinsLeft})...`;
-          if (!skipServerSend && socket?.readyState === WebSocket.OPEN) socket.send(`spin_${mode}_${currentUsername}@${currentPassword}_free`);
-        } else {
-          messageEl.className = 'message';
-          messageEl.textContent = autoSpinRemaining > 0 ? `Auto Spin လှည့်နေသည် (ကျန် ${autoSpinRemaining})...` : 'လှည့်နေသည်...';
-          socket.send(`spin_${mode}_${currentUsername}@${currentPassword}_${activeBetAmount}`);
-        }
-        playRoomSound('spin.mp3');
+        if (isFreeRound && !skipServerSend && socket?.readyState === WebSocket.OPEN) socket.send(`spin_${mode}_${currentUsername}@${currentPassword}_free`);
+        else if (!isFreeRound && !skipServerSend) socket.send(`spin_${mode}_${currentUsername}@${currentPassword}_${activeBetAmount}`);
+        playRoomSound('spin.mp3', { loop: true });
         const pool = isFreeRound ? FREE_SPIN_SPINNING_SYMBOL_KEYS : Object.keys(SLOT_SYMBOL_FILES);
         setAllReelsSpinning(true);
-        spinInterval = setInterval(() => {
-          REEL_COLUMNS_3X4.forEach((col, r) => {
-            if (reelSpinningFlags[r]) col.forEach((idx) => cells[idx] && renderSymbol(cells[idx], pickRandom(pool), { forceFreeSpinArt: isFreeRound }));
-          });
-        }, 100);
+        spinInterval = setInterval(() => { REEL_COLUMNS_3X4.forEach((col, r) => { if (reelSpinningFlags[r]) col.forEach((idx) => cells[idx] && renderSymbol(cells[idx], pickRandom(pool), { forceFreeSpinArt: isFreeRound })); }); }, 100);
       }
 
       clearTimeout(spinTimeout);
-      spinTimeout = setTimeout(() => {
-        if (!isSpinning) return;
-        resetGameState();
-        alertMessage.textContent = '⚠️ Connection Timeout!';
-        showOverlay(alertOverlay, 'flex');
-        closeSocketQuietly();
-      }, 10000);
+      spinTimeout = setTimeout(() => { if (!isSpinning) return; resetGameState(); alertMessage.textContent = '⚠️ Connection Timeout!'; showOverlay(alertOverlay, 'flex'); closeSocketQuietly(); }, 10000);
     }
 
     const executeSingleSpin = () => !isSpinBlockedByBox() && executeSpinRound({ isFreeRound: freeSpinsLeft > 0 && getCurrentRoomMode() === 'b' });
@@ -1419,40 +1354,24 @@
     function scheduleNextFreeSpinIfNeeded() {
       if (pendingWinBoxLock || isSpinBlockedByBox()) return;
       if (freeSpinsLeft <= 0) { isFreeSpinMode = false; minusBtn.disabled = plusBtn.disabled = betInput.disabled = false; updateSpinButtonUI(); return; }
-      updateSpinButtonUI();
-      clearTimeout(freeSpinNextTimer);
+      updateSpinButtonUI(); clearTimeout(freeSpinNextTimer);
       freeSpinNextTimer = setTimeout(() => { if (freeSpinsLeft > 0 && !isSpinning && !isSpinBlockedByBox()) executeSpinRound({ isFreeRound: true }); }, 750);
     }
-
     function scheduleNextAutoSpinIfNeeded() {
       if (pendingWinBoxLock || isSpinBlockedByBox()) return;
       if (freeSpinsLeft > 0 && getCurrentRoomMode() === 'b') { scheduleNextFreeSpinIfNeeded(); return; }
       if (autoSpinRemaining <= 0) { minusBtn.disabled = plusBtn.disabled = betInput.disabled = false; updateSpinButtonUI(); return; }
-      if (score < 100 || (parseInt(betInput.value, 10) || 100) > score) {
-        stopAutoSpin(); minusBtn.disabled = plusBtn.disabled = betInput.disabled = false;
-        messageEl.className = 'message error'; messageEl.innerHTML = '⚠️ Gold မလုံလောက်သဖြင့် Auto Spin ရပ်သွားပါသည်။'; return;
-      }
+      if (score < 100 || (parseInt(betInput.value, 10) || 100) > score) { stopAutoSpin(); minusBtn.disabled = plusBtn.disabled = betInput.disabled = false; return; }
       updateSpinButtonUI();
-      autoSpinNextTimer = setTimeout(() => {
-        if (autoSpinRemaining > 0 && !isSpinning && !isSpinBlockedByBox()) { autoSpinRemaining--; updateSpinButtonUI(); executeSingleSpin(); }
-      }, 650);
+      autoSpinNextTimer = setTimeout(() => { if (autoSpinRemaining > 0 && !isSpinning && !isSpinBlockedByBox()) { autoSpinRemaining--; updateSpinButtonUI(); executeSingleSpin(); } }, 650);
     }
 
     spinBtn.addEventListener('pointerdown', (e) => {
       if (isSpinBlockedByBox() || (freeSpinsLeft > 0 && getCurrentRoomMode() === 'b')) return;
-      if (autoSpinRemaining > 0) {
-        e.preventDefault(); clearLongPressTimer(); longPressTriggered = false; ignoreNextSpinClick = true; stopAutoSpin();
-        messageEl.className = 'message';
-        messageEl.innerHTML = isSpinning ? '<span>🛑</span> လက်ရှိ Spin ပြီးတာနဲ့ Auto Spin ရပ်ပါမည်။' : '<span>💡</span> Auto Spin ရပ်လိုက်ပါပြီ။';
-        if (!isSpinning) minusBtn.disabled = plusBtn.disabled = betInput.disabled = false;
-        return;
-      }
+      if (autoSpinRemaining > 0) { e.preventDefault(); clearLongPressTimer(); longPressTriggered = false; ignoreNextSpinClick = true; stopAutoSpin(); if (!isSpinning) minusBtn.disabled = plusBtn.disabled = betInput.disabled = false; setStatusMessage('ထပ်မံကြိုးစားပါ'); return; }
       if (isSpinning) return;
       longPressTriggered = ignoreNextSpinClick = false; clearLongPressTimer();
-      longPressTimer = setTimeout(() => {
-        longPressTriggered = ignoreNextSpinClick = true;
-        if (!isSpinning && autoSpinRemaining === 0 && !isSpinBlockedByBox()) showOverlay(autoSpinOverlay, 'flex');
-      }, 450);
+      longPressTimer = setTimeout(() => { longPressTriggered = ignoreNextSpinClick = true; if (!isSpinning && autoSpinRemaining === 0 && !isSpinBlockedByBox()) showOverlay(autoSpinOverlay, 'flex'); }, 450);
     });
     spinBtn.addEventListener('pointerup', clearLongPressTimer);
     spinBtn.addEventListener('pointercancel', clearLongPressTimer);
@@ -1461,13 +1380,12 @@
       if (isSpinBlockedByBox()) { e.preventDefault(); return; }
       if (ignoreNextSpinClick || longPressTriggered) { ignoreNextSpinClick = longPressTriggered = false; e.preventDefault(); return; }
       if (freeSpinsLeft > 0 && getCurrentRoomMode() === 'b') return;
-      if (autoSpinRemaining > 0) { stopAutoSpin(); if (!isSpinning) minusBtn.disabled = plusBtn.disabled = betInput.disabled = false; return; }
+      if (autoSpinRemaining > 0) { stopAutoSpin(); if (!isSpinning) minusBtn.disabled = plusBtn.disabled = betInput.disabled = false; setStatusMessage('ထပ်မံကြိုးစားပါ'); return; }
       executeSingleSpin();
     });
 
     document.querySelectorAll('.auto-count-btn').forEach((btn) => btn.addEventListener('click', () => {
-      const count = parseInt(btn.getAttribute('data-auto-count'), 10);
-      hideOverlay(autoSpinOverlay);
+      const count = parseInt(btn.getAttribute('data-auto-count'), 10); hideOverlay(autoSpinOverlay);
       if (!count || isSpinning || isSpinBlockedByBox() || !validateBetBeforeSpin()) return;
       autoSpinRemaining = count - 1; updateSpinButtonUI(); executeSingleSpin();
     }));
@@ -1476,13 +1394,11 @@
     function handleModeASpinResponse(gridString, newGoldRaw) {
       clearTimeout(spinTimeout); spinTimeout = null;
       setTimeout(() => {
-        clearInterval(spinInterval); spinInterval = null;
-        modeACells.forEach((c) => c?.classList.remove('spinning'));
+        clearInterval(spinInterval); spinInterval = null; modeACells.forEach((c) => c?.classList.remove('spinning'));
         const finalGridState = modeACells.map((c, i) => renderModeASymbol(c, gridString.charAt(i)));
         const rowMults = modeAMultCells.map((_, j) => ROOM_A_MULTIPLIER_MAP[gridString.charAt(9 + j)] || 1);
         const { winningLines, hasPureWLine, expectedPayout, winningIndices, winningMultIndices } = checkWinModeA(finalGridState, rowMults);
-        const parsedGold = parseInt(newGoldRaw, 10);
-        const baseAfterBet = Math.max(0, previousScore - activeBetAmount);
+        const parsedGold = parseInt(newGoldRaw, 10); const baseAfterBet = Math.max(0, previousScore - activeBetAmount);
 
         if (winningLines > 0) {
           winningIndices.forEach((idx) => modeACells[idx]?.classList.add('win-glow'));
@@ -1495,21 +1411,17 @@
             clearInterval(multSpinInterval); multSpinInterval = null; stopRoomSound();
             modeAMultCells.forEach((m, j) => { m?.classList.remove('spinning'); m && renderModeAMultiplier(m, rowMults[j]); });
             applyShowcaseStyleWinAnim(winningIndices, winningMultIndices);
-
             const winAmount = !isNaN(parsedGold) && (parsedGold - baseAfterBet) > 0 ? (updateScoreDisplay(parsedGold), parsedGold - baseAfterBet) : (updateScoreDisplay(baseAfterBet + expectedPayout), expectedPayout);
-            const willShowBox = isBoxPendingForAmount(winAmount);
-            if (willShowBox) { pendingWinBoxLock = true; stopAutoSpin(); }
-
-            messageEl.className = 'message win'; messageEl.innerHTML = `🎉 ${winningLines} လိုင်းတူပြီး ${winAmount} ပေါက်ပါသည်!`;
+            const willShowBox = isBoxPendingForAmount(winAmount); if (willShowBox) { pendingWinBoxLock = true; stopAutoSpin(); }
+            setStatusMessage(`WIN +${winAmount} (${winningLines} lines)`, 'win', autoSpinRemaining);
             isSpinning = false; updateSpinButtonUI();
-            if (willShowBox) triggerBigWinPopup(winAmount, { titleText: 'ဂုဏ်ယူပါတယ်' });
-            else scheduleNextAutoSpinIfNeeded();
+            if (willShowBox) triggerBigWinPopup(winAmount, { titleText: 'ဂုဏ်ယူပါတယ်' }); else scheduleNextAutoSpinIfNeeded();
           }, multStopDelay);
         } else {
           stopRoomSound();
           modeAMultCells.forEach((m, j) => { m?.classList.remove('spinning'); m && renderModeAMultiplier(m, ROOM_A_MULTIPLIER_MAP[gridString.charAt(9 + j)] || 1); });
           updateScoreDisplay(!isNaN(parsedGold) ? parsedGold : baseAfterBet);
-          messageEl.className = 'message'; messageEl.innerHTML = '<span>😢</span> မထိပါဘူး၊ ထပ်ကြိုးစားပါ!';
+          setStatusMessage('ထပ်မံကြိုးစားပါ', '', autoSpinRemaining);
           isSpinning = false; updateSpinButtonUI(); scheduleNextAutoSpinIfNeeded();
         }
       }, 1000);
@@ -1521,58 +1433,46 @@
       if (rawParts.length >= 4 && (rawParts[1] === 'b' || rawParts[1] === 'a')) { mode = rawParts[1]; gridString = rawParts[2] || ''; newGoldRaw = rawParts[3] || ''; }
       else if (rawParts.length >= 3) { gridString = rawParts[1] || ''; newGoldRaw = rawParts[2] || ''; }
       else return;
-
       if (mode === 'a') { handleModeASpinResponse(gridString, newGoldRaw); return; }
-      clearTimeout(spinTimeout); spinTimeout = null;
 
+      clearTimeout(spinTimeout); spinTimeout = null;
       const wasFreeSpinRound = (isFreeSpinMode || prefix === 'fspin') && freeSpinsLeft > 0;
       if (wasFreeSpinRound) freeSpinsLeft = Math.max(0, freeSpinsLeft - 1);
-
-      const newGold = parseInt(newGoldRaw, 10);
-      const finalGridState = new Array(cells.length).fill('2');
-      clearReelStopTimers();
+      const newGold = parseInt(newGoldRaw, 10); const finalGridState = new Array(cells.length).fill('2'); clearReelStopTimers();
 
       const finalizeAfterAllReelsStop = () => {
-        clearInterval(spinInterval); spinInterval = null;
-        setAllReelsSpinning(false); stopRoomSound();
+        clearInterval(spinInterval); spinInterval = null; setAllReelsSpinning(false); stopRoomSound();
         if (wasFreeSpinRound && freeSpinsLeft <= 0) isFreeSpinMode = false;
-
         const { winningLines, freeSpinAward, winningIndices } = checkWin(finalGridState);
         let winAmount = 0;
-        if (!isNaN(newGold)) {
-          const baseBeforeRound = wasFreeSpinRound ? previousScore : (previousScore - activeBetAmount);
-          winAmount = Math.max(0, newGold - baseBeforeRound);
-          updateScoreDisplay(newGold);
-        }
+        if (!isNaN(newGold)) { const baseBeforeRound = wasFreeSpinRound ? previousScore : (previousScore - activeBetAmount); winAmount = Math.max(0, newGold - baseBeforeRound); updateScoreDisplay(newGold); }
         if (wasFreeSpinRound) freeSpinTotalWin += winAmount;
 
         if (winningLines > 0) {
           applyShowcaseStyleWinAnim(winningIndices);
           const willShowBox = isBoxPendingForAmount(winAmount, { isFreeRound: wasFreeSpinRound, freeSpinAward: wasFreeSpinRound ? 0 : freeSpinAward });
           if (willShowBox) { pendingWinBoxLock = true; stopAutoSpin(); }
-
-          messageEl.className = 'message win';
-          messageEl.innerHTML = wasFreeSpinRound
-            ? `🎁 Free Spin (${freeSpinsLeft} ကျန်) — +${winAmount} (Total: ${freeSpinTotalWin})`
-            : `🎉 ${winningLines} လိုင်း/ways တူပြီး ${winAmount} ပေါက်ပါသည်!`;
+          setStatusMessage(
+            wasFreeSpinRound ? `FS ${freeSpinsLeft} | +${winAmount} (${freeSpinTotalWin}) | ${winningLines} ways` : `WIN +${winAmount} (${winningLines} ways)`,
+            'win',
+            wasFreeSpinRound ? 0 : autoSpinRemaining
+          );
           isSpinning = false; updateSpinButtonUI();
 
           if (!wasFreeSpinRound && freeSpinAward > 0) { openFreeSpinAwardBox(freeSpinAward); return; }
           if (wasFreeSpinRound) {
             const isRoundBigWin = winAmount >= activeBetAmount * 5;
             if (freeSpinsLeft > 0) { if (isRoundBigWin) triggerBigWinPopup(winAmount, { isFreeRoundWin: true }); else scheduleNextFreeSpinIfNeeded(); }
-            else {
-              const finishedTotal = freeSpinTotalWin; isFreeSpinMode = false; freeSpinTotalWin = 0;
-              if (isRoundBigWin) { pendingEndFreeSpinTotalWin = finishedTotal; triggerBigWinPopup(winAmount, { isFreeRoundWin: true }); }
-              else showFreeSpinTotalWinBoxAfterDelay(finishedTotal, { forceTotalWinBox: true });
-            }
+            else { const finishedTotal = freeSpinTotalWin; isFreeSpinMode = false; freeSpinTotalWin = 0; if (isRoundBigWin) { pendingEndFreeSpinTotalWin = finishedTotal; triggerBigWinPopup(winAmount, { isFreeRoundWin: true }); } else showFreeSpinTotalWinBoxAfterDelay(finishedTotal, { forceTotalWinBox: true }); }
             return;
           }
-          if (winAmount >= activeBetAmount * 5) triggerBigWinPopup(winAmount);
-          else scheduleNextAutoSpinIfNeeded();
+          if (winAmount >= activeBetAmount * 5) triggerBigWinPopup(winAmount); else scheduleNextAutoSpinIfNeeded();
         } else {
-          messageEl.className = 'message';
-          messageEl.innerHTML = wasFreeSpinRound ? `🎁 Free Spin (${freeSpinsLeft} ကျန်) — မထိပါဘူး (Total: ${freeSpinTotalWin})` : '<span>😢</span> မထိပါဘူး၊ ထပ်ကြိုးစားပါ!';
+          setStatusMessage(
+            wasFreeSpinRound ? `FS ${freeSpinsLeft} | (${freeSpinTotalWin})` : 'ထပ်မံကြိုးစားပါ',
+            wasFreeSpinRound ? 'win' : '',
+            wasFreeSpinRound ? 0 : autoSpinRemaining
+          );
           isSpinning = false; updateSpinButtonUI();
           if (wasFreeSpinRound) {
             if (freeSpinsLeft > 0) scheduleNextFreeSpinIfNeeded();
@@ -1583,8 +1483,7 @@
         }
       };
 
-      const reelStopDelays = [];
-      let cumulativeScatterCount = 0, cumulativeDelay = REEL_STOP_STEP_MS;
+      const reelStopDelays = []; let cumulativeScatterCount = 0, cumulativeDelay = REEL_STOP_STEP_MS;
       for (let r = 0; r < REEL_COLUMNS_3X4.length; r++) {
         reelStopDelays.push(cumulativeDelay);
         cumulativeScatterCount += REEL_COLUMNS_3X4[r].filter((idx) => gridString.charAt(idx) === SPECIAL_SYMBOL_KEY).length;
